@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+  @layer base{
+    html,body{margin:0;padding:0;}
+    body{overscroll-behavior:none;}
+    main>:first-child{margin-top:0!important;}
+    main>:last-child{margin-bottom:0!important;}
+  }
+  ::-webkit-scrollbar{display:none;}
+
+  /* Keyframe Animations for Rich Micro-interactions */
+  @keyframes subtle-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes pulse-radar {
+    0% { transform: scale(0.95); opacity: 0.9; }
+    50% { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(0.95); opacity: 0; }
+  }
+
+  @keyframes floodlight-glow {
+    0%, 100% { opacity: 0.35; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.65; transform: scale(1.05) rotate(1deg); }
+  }
+
+  @keyframes shimmer-sheen {
+    0% { transform: translateX(-150%) skewX(-20deg); }
+    50%, 100% { transform: translateX(250%) skewX(-20deg); }
+  }
+
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.32); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.22); }
+    70% { transform: scale(1); }
+  }
+
+  .animate-floodlight {
+    animation: floodlight-glow 6s ease-in-out infinite;
+  }
+
+  .animate-subtle-float {
+    animation: subtle-float 5s ease-in-out infinite;
+  }
+
+  .animate-heart-pop {
+    animation: heartbeat 0.75s ease-in-out;
+  }
+
+  .radar-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    animation: pulse-radar 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  }
+
+  .shimmer-button {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-button::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      60deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 65%
+    );
+    transform: translateX(-150%) skewX(-20deg);
+    pointer-events: none;
+    transition: all 0.75s;
+  }
+
+  .shimmer-button:hover::after {
+    animation: shimmer-sheen 1.8s infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-container": "#004e39",
+          "primary-fixed-dim": "#95d3ba",
+          "outline-variant": "#bfc9c3",
+          "on-tertiary-fixed-variant": "#00513b",
+          "secondary-container": "#fed65b",
+          "emerald-rich": "#065F46",
+          "on-error-container": "#93000a",
+          "surface-container": "#efeeeb",
+          "on-surface": "#1b1c1a",
+          "primary-fixed": "#b0f0d6",
+          "tertiary-fixed": "#a6f2d1",
+          "inverse-surface": "#30312f",
+          "surface-tint": "#2b6954",
+          "tertiary": "#003525",
+          "secondary": "#735c00",
+          "surface-container-low": "#f5f3f0",
+          "on-primary-fixed": "#002117",
+          "on-secondary-container": "#745c00",
+          "tertiary-fixed-dim": "#8bd6b6",
+          "surface": "#fbf9f6",
+          "outline": "#707974",
+          "surface-variant": "#e4e2df",
+          "surface-container-lowest": "#ffffff",
+          "cream-surface": "#F4EFEA",
+          "on-cream-slate": "#13231B",
+          "secondary-fixed-dim": "#e9c349",
+          "surface-dim": "#dbdad7",
+          "on-tertiary-fixed": "#002116",
+          "inverse-on-surface": "#f2f0ed",
+          "surface-bright": "#fbf9f6",
+          "on-background": "#1b1c1a",
+          "error-container": "#ffdad6",
+          "background": "#fbf9f6",
+          "on-primary-container": "#80bea6",
+          "on-primary-fixed-variant": "#0b513d",
+          "on-tertiary": "#ffffff",
+          "emerald-deep": "#064E3B",
+          "on-tertiary-container": "#75c0a1",
+          "secondary-fixed": "#ffe088",
+          "sage-frosted": "#ECFDF5",
+          "gold-amber": "#F59E0B",
+          "primary-container": "#064e3b",
+          "surface-container-high": "#eae8e5",
+          "mint-dew": "#D1FAE5",
+          "inverse-primary": "#95d3ba",
+          "primary": "#064E3B",
+          "on-surface-variant": "#404944",
+          "on-secondary": "#ffffff",
+          "surface-container-highest": "#e4e2df",
+          "cream-base": "#FAF8F5",
+          "gold-light": "#FEF3C7",
+          "gold-warm": "#D97706",
+          "gold-bronze": "#B45309",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "gold-champagne": "#D4AF37",
+          "on-primary": "#ffffff",
+          "on-secondary-fixed-variant": "#574500",
+          "on-secondary-fixed": "#241a00"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "margin": "2rem",
+          "margin-mobile": "1rem",
+          "space-xl": "2.25rem",
+          "space-lg": "1.5rem",
+          "gutter": "1.5rem",
+          "gutter-mobile": "1rem"
+        },
+        "fontFamily": {
+          "headline-lg": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "numeric-slot": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "numeric-price": ["Plus Jakarta Sans"],
+          "display-lg": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "display-lg-mobile": ["Plus Jakarta Sans"],
+          "title-md": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.025em", fontWeight: "700" }],
+          "headline-sm": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+          "numeric-slot": ["18px", { lineHeight: "22px", letterSpacing: "-0.01em", fontWeight: "800" }],
+          "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.06em", fontWeight: "700" }],
+          "body-lg": ["16px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "400" }],
+          "numeric-price": ["24px", { lineHeight: "30px", letterSpacing: "-0.02em", fontWeight: "800" }],
+          "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.03em", fontWeight: "800" }],
+          "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "600" }],
+          "display-lg-mobile": ["34px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "800" }],
+          "title-md": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "600" }],
+          "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "600" }],
+          "body-md": ["14px", { lineHeight: "22px", letterSpacing: "0.005em", fontWeight: "400" }],
+          "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }],
+          "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.015em", fontWeight: "700" }]
+        }
+      }
+    }
+  }
+</script></head><body class="bg-cream-base font-body-md text-on-surface antialiased min-h-screen relative overflow-x-hidden selection:bg-gold-light selection:text-emerald-deep"><div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden"><div class="absolute -top-32 -left-32 w-[34rem] h-[34rem] rounded-full bg-emerald-deep/10 blur-3xl animate-pulse"></div><div class="absolute top-1/4 -right-16 w-[36rem] h-[36rem] rounded-full bg-gold-warm/10 blur-3xl animate-pulse" style="animation-delay: 2s; animation-duration: 8s;"></div><div class="absolute -bottom-24 left-1/3 w-[32rem] h-[32rem] rounded-full bg-amber-100/40 blur-3xl"></div></div><aside class="fixed left-0 top-0 h-full w-72 z-50 flex flex-col justify-between p-space-md bg-white/80 backdrop-blur-2xl shadow-[0_8px_32px_-4px_rgba(6,78,59,0.06)] border-r border-amber-900/10"><div class="flex flex-col gap-space-md"><div class="flex items-center gap-space-sm px-space-xs py-space-xs"><img alt="Turf Arena Logo" class="h-8 w-auto object-contain transition-transform duration-300 hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrCMm-7uLPMcoWskxm6-4XBwulEnYB9MHvwUVgn_6_EXSqLqZoGgTcT02u7j2UXmracn2njJNxxYbO7d66lZsm5pNVWMQZ0I4S_ii-UR_A7FvffdGGwFQ8rIA-HvfkE6aalPqedCZlla670Ov9zfLCE7824gROK4rd_4Br-1dM4AErZOdp4LdUFgRElxwGR3SaIdhENmtsOga71e4SrvpdqZt4rXK9LRrSi9Cy8T81yORQ"/><div class="flex flex-col"><span class="font-title-md text-title-md tracking-tight text-emerald-deep font-extrabold">Turf Arena</span><span class="font-label-sm text-label-sm text-gold-warm font-bold uppercase tracking-widest">Country Club &amp; Arena</span></div></div><div class="px-space-xs"><div class="flex items-center justify-between px-space-sm py-space-xs bg-cream-surface/90 backdrop-blur-md rounded-xl border border-amber-900/10 transition-colors hover:bg-cream-surface cursor-pointer group"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-emerald-deep text-[18px] transition-transform group-hover:scale-110">location_on</span><span class="font-label-md text-label-md text-on-surface font-semibold">Bengaluru Central</span></div><span class="material-symbols-outlined text-outline text-[16px] transition-transform group-hover:rotate-180 duration-300">expand_more</span></div></div><nav class="flex flex-col gap-space-xs mt-space-xs" data-active-classes="bg-emerald-deep text-white shadow-[0_4px_16px_rgba(6,78,59,0.25)] font-bold rounded-xl"><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-cream-surface hover:text-emerald-deep transition-all group hover:translate-x-1" data-path="explore-turfs" href="#"><span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-deep transition-transform group-hover:scale-110"><span class="material-symbols-outlined text-[20px]">explore</span></span>Explore Turfs</a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2.5 transition-all group bg-[#059669] text-white shadow-[0_6px_20px_rgba(5,150,105,0.35)] font-bold rounded-xl" data-path="arena-details" href="#"><span class="flex items-center justify-center w-8 h-8 rounded-lg bg-gold-warm/20 text-gold-warm transition-transform group-hover:scale-110"><span class="material-symbols-outlined text-[20px]">sports_soccer</span></span>Arena Details &amp; Pitch</a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-cream-surface hover:text-emerald-deep transition-all group hover:translate-x-1" data-path="slot-booking" href="#"><span class="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-50 text-gold-warm transition-transform group-hover:scale-110"><span class="material-symbols-outlined text-[20px]">calendar_clock</span></span>Slot Booking</a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-cream-surface hover:text-emerald-deep transition-all group hover:translate-x-1" data-path="my-bookings" href="#"><span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-rich transition-transform group-hover:scale-110"><span class="material-symbols-outlined text-[20px]">confirmation_number</span></span>My Bookings</a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-cream-surface hover:text-emerald-deep transition-all group hover:translate-x-1" data-path="owner-schedule" href="#"><span class="flex items-center justify-center w-8 h-8 rounded-lg bg-stone-100 text-stone-700 transition-transform group-hover:scale-110"><span class="material-symbols-outlined text-[20px]">dashboard_customize</span></span>Owner Workspace</a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-cream-surface hover:text-emerald-deep transition-all group hover:translate-x-1" data-path="favorites-clubs" href="#"><span class="flex items-center justify-center w-8 h-8 rounded-lg bg-rose-50 text-rose-600 transition-transform group-hover:scale-110"><span class="material-symbols-outlined text-[20px]">favorite</span></span>Favorites &amp; Clubs</a></nav></div><div class="flex flex-col gap-space-xs pt-space-sm"><div class="flex items-center justify-between p-space-sm rounded-xl bg-white/80 backdrop-blur-xl shadow-[0_4px_16px_-2px_rgba(6,78,59,0.06)] border border-amber-900/10 transition-transform hover:-translate-y-0.5"><div class="flex items-center gap-space-sm"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-gold-warm transition-transform hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALR1FNhcIpqAoK6oyobXvV4gCOrU5XPBklvoQ8h65R7DWfWSBGnBrQKImDRG-Ltk0uI-m-YMX5BKwqmhb4huZdeqv4aCwEX1gerTDMcul-NhROis8qEccmIfbadqQZ3Ar8rj__p8dvvYK1Kf4prMziPnjghTXS6eOnIXpA1w75CL8pSS8RzZKdz_q8jOlVvcG5Rrlkg-D75c6k7Uti8icpgi9V4Ubip_zWva-wcPqY"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-gold-warm border border-white animate-pulse"></span></div><div class="flex flex-col"><span class="font-label-lg text-label-lg text-emerald-deep font-bold leading-tight">Arun Kumar</span><span class="font-label-sm text-label-sm text-[#059669] font-semibold">Pro Player ✦</span></div></div><button aria-label="Settings" class="text-outline hover:text-emerald-deep transition-transform duration-300 hover:rotate-90" type="button"><span class="material-symbols-outlined text-[20px]">settings</span></button></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 z-40 bg-white/80 backdrop-blur-2xl shadow-[0_1px_8px_rgba(6,78,59,0.04)] border-b border-amber-900/10"><div class="w-full h-full px-space-xl flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span><input class="w-full pl-11 pr-space-md py-2.5 bg-cream-surface/80 backdrop-blur-md rounded-xl text-on-surface placeholder:text-outline font-body-md text-body-md border border-amber-900/10 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-deep/20 transition-all" placeholder="Search premier arenas, 5-a-side floodlit pitches, box cricket..." type="text"/></div><div class="hidden xl:flex items-center gap-space-xs px-space-md py-2.5 bg-white/90 backdrop-blur-md rounded-xl text-on-surface border border-amber-900/10 shadow-[0_2px_8px_rgba(0,0,0,0.02)] cursor-pointer hover:border-emerald-300 transition-colors"><span class="material-symbols-outlined text-gold-warm text-[18px]">my_location</span><span class="font-label-md text-label-md whitespace-nowrap font-semibold">All Zones</span><span class="material-symbols-outlined text-outline text-[16px]">arrow_drop_down</span></div></div><div class="flex items-center gap-space-md"><a class="shimmer-button hidden sm:inline-flex items-center gap-space-xs px-space-md py-2.5 bg-[#059669] hover:bg-[#047857] text-white font-label-lg text-label-lg rounded-xl shadow-lg shadow-emerald-500/20 active:scale-95 transition-all duration-300 hover:scale-[1.03]" data-path="slot-booking" href="#"><span class="material-symbols-outlined text-[18px] text-gold-champagne transition-transform group-hover:rotate-12">sports_score</span><span>Book a Turf</span></a><button aria-label="Notifications" class="relative p-2 rounded-xl text-on-surface-variant hover:bg-cream-surface hover:text-emerald-deep transition-all duration-200 active:scale-90" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-gold-warm ring-2 ring-white animate-ping"></span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-gold-warm ring-2 ring-white"></span></button><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-gold-warm transition-transform hover:scale-110 duration-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALR1FNhcIpqAoK6oyobXvV4gCOrU5XPBklvoQ8h65R7DWfWSBGnBrQKImDRG-Ltk0uI-m-YMX5BKwqmhb4huZdeqv4aCwEX1gerTDMcul-NhROis8qEccmIfbadqQZ3Ar8rj__p8dvvYK1Kf4prMziPnjghTXS6eOnIXpA1w75CL8pSS8RzZKdz_q8jOlVvcG5Rrlkg-D75c6k7Uti8icpgi9V4Ubip_zWva-wcPqY"/></div></div></div></header><main class="w-full pt-20 px-space-xl pb-space-xl bg-transparent"><div class="flex flex-col w-full">
+<!-- Dynamic Atmospheric Glow Elements -->
+<div class="relative w-full">
+<!-- Breadcrumb Bar & Quick Venue Actions -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-md">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-emerald-deep transition-colors flex items-center gap-1 font-semibold group" data-path="explore-turfs" href="#">
+<span class="material-symbols-outlined text-[16px] text-emerald-deep transition-transform group-hover:-translate-x-0.5">sports_soccer</span>
+<span>Explore Turfs</span>
+</a>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<span class="hover:text-emerald-deep transition-colors cursor-pointer font-semibold">Madurai</span>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<span class="text-emerald-deep font-bold bg-white/80 border border-amber-900/10 px-2.5 py-0.5 rounded-lg shadow-sm">Greenfield Arena Court A</span>
+</nav>
+<div class="flex items-center gap-space-xs relative">
+<button class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/85 hover:bg-white text-on-surface shadow-sm font-label-md text-label-md border border-white/80 transition-all duration-200 active:scale-95 hover:-translate-y-0.5" id="share-btn" onclick="triggerShareTooltip(this)" type="button">
+<span class="material-symbols-outlined text-outline text-[18px]">share</span>
+<span>Share</span>
+<span class="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 scale-90 transition-all duration-200 bg-emerald-deep text-white text-[11px] font-bold px-2 py-0.5 rounded shadow-lg whitespace-nowrap z-30" id="share-tooltip">Link Copied!</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/85 hover:bg-white text-rose-600 shadow-sm font-label-md text-label-md border border-white/80 transition-all duration-200 active:scale-90 hover:-translate-y-0.5 group" id="favorite-btn" type="button">
+<span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:scale-125" id="fav-icon" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span id="fav-count">1.4k</span>
+</button>
+<div class="h-6 w-px bg-amber-900/15 mx-1"></div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-light text-amber-950 border border-amber-300 font-label-sm text-label-sm font-bold shadow-sm transition-transform hover:scale-105 duration-300">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-warm opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-gold-warm"></span>
+</span>
+          Open Till Midnight
+        </span>
+</div>
+</div>
+<!-- Arena Header & Gallery Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-lg items-start">
+<!-- Media Gallery Bento Panel (7 cols desktop) -->
+<div class="lg:col-span-7 flex flex-col gap-space-sm">
+<!-- Main Big Preview Frame with Glass Badge Overlays, Floodlight beam & Breathing glow -->
+<div class="relative w-full h-[380px] xl:h-[440px] rounded-2xl overflow-hidden shadow-xl group bg-surface-container border border-white/80 transition-all duration-500 hover:shadow-2xl">
+<!-- Floodlight Cone Beam Ambient Layer -->
+<div class="absolute -top-16 -right-16 w-80 h-80 rounded-full bg-gradient-to-br from-gold-light/40 via-emerald-200/20 to-transparent blur-2xl pointer-events-none animate-floodlight z-10"></div>
+<div class="absolute -top-24 left-1/4 w-96 h-48 bg-gradient-to-b from-white/25 via-emerald-300/10 to-transparent blur-xl pointer-events-none transform -rotate-12 animate-floodlight z-10" style="animation-delay: -3s;"></div>
+<img alt="Greenfield Arena Pitch View" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="A cinematic night-time landscape photograph of Greenfield Arena 5-a-side artificial football turf pitch in Madurai, glowing under vivid LED floodlights. Crisp white court markings and center circle on immaculate 50mm green synthetic grass with rubber infill. Goalpost with white net at far end, player bench dugout on side, surrounded by tall black perimeter netting against a twilight dark navy sky with warm ambient perimeter lights." id="main-gallery-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNGEc3U3ouaymfzqR9RVaCkS45BtWbYGBIZBbYOzSgszlWKQLoeJGWFJKZgcBg9AszSRzFu_VyJ9SU3nNEHQBVz0Hg80y9L0l_IH8dJHkgOXkjKEzsRXxRwVrjFhYrGlmAwKs3NqEwShcY4hJ5hPkOJWSvRmvYaYRMBLX8y7IsExfDoyTiJ7stWpVXLRiIPEuyJ0u7ORkvGuOyKbkeUl6JpeznCHlMmQJUFMDprqvf"/>
+<!-- Dynamic Scrim Gradient for Contrast with Subtle Vignette -->
+<div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/25 to-black/35 pointer-events-none transition-opacity duration-300 group-hover:opacity-90"></div>
+<div class="absolute inset-0 shadow-[inset_0_0_80px_rgba(6,78,59,0.4)] pointer-events-none"></div>
+<!-- Top-left Badges -->
+<div class="absolute top-4 left-4 flex flex-wrap items-center gap-2 z-20">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-deep/95 backdrop-blur-md text-white font-label-sm text-label-sm font-bold shadow-md border border-emerald-rich/50 transition-all duration-300 hover:scale-105">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-champagne opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-gold-champagne"></span>
+</span>
+<span class="material-symbols-outlined text-gold-champagne text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Verified Listing
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-gold-light border border-amber-300/30 font-label-sm text-label-sm font-bold shadow-sm transition-transform hover:scale-105">
+<span class="material-symbols-outlined text-gold-warm text-[16px] animate-spin" style="animation-duration: 12s;">stars</span>
+              FIFA Quality Pro 4G
+            </span>
+</div>
+<!-- Bottom Meta Strip on Hero -->
+<div class="absolute bottom-4 left-4 right-4 flex items-end justify-between z-20">
+<div class="text-white drop-shadow-md transition-transform duration-300 group-hover:translate-x-1">
+<span class="inline-block font-label-sm text-label-sm tracking-widest uppercase text-gold-champagne font-extrabold mb-1">
+                Pitch 01 · Full Field 5v5 / 6v6
+              </span>
+<p class="font-headline-sm text-headline-sm text-white font-extrabold leading-tight">
+                High Performance All-Weather AstroTurf
+              </p>
+</div>
+<span class="px-3 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white font-label-md text-label-md flex items-center gap-1.5 shadow-sm border border-white/20 transition-all duration-200 hover:scale-105">
+<span class="material-symbols-outlined text-[16px] text-gold-light">photo_library</span>
+<span id="photo-counter">1 / 5</span>
+</span>
+</div>
+</div>
+<!-- Thumbnails Selector Strip -->
+<div class="grid grid-cols-5 gap-space-xs">
+<button class="gallery-thumb group relative aspect-video rounded-xl overflow-hidden bg-surface-variant shadow-sm transition-all duration-300 focus:outline-none ring-2 ring-emerald-deep ring-offset-2 ring-offset-cream-base scale-[1.02]" onclick="updateGallery(0, this)" type="button">
+<img alt="Pitch View Thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close-up wide perspective of the lush green artificial grass turf center circle with bright white boundary lines under evening floodlight illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTXAUrB83Fq24iG_XFryY7exBhgrxovKhUe94KInXADeVrWzOoJH-tArdC1ga6hZ-EZff2tmuz3E6_m4HEQ44En5RUsR7sz8FfKoFPBl5dzeTDvVp5ejjHvi77-LJoMnvkanFAyP1OtGawGlg1GgpT1GlX_FN35D--DeInNnz0POcbCeNcz6MJA5So1MyPOT74oNiWUfXJj9U6LdTOYxQjtoJJ5dY5u-D9f-_lYlw9"/>
+<span class="absolute inset-0 bg-emerald-deep/20 transition-opacity"></span>
+<span class="absolute bottom-1 left-1.5 font-label-sm text-label-sm text-white font-bold drop-shadow">Pitch</span>
+</button>
+<button class="gallery-thumb group relative aspect-video rounded-xl overflow-hidden bg-surface-variant shadow-sm transition-all duration-300 focus:outline-none ring-0 opacity-80 hover:opacity-100 hover:scale-105" onclick="updateGallery(1, this)" type="button">
+<img alt="Goalpost View Thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Goal post view with modern hexagonal white mesh net on synthetic turf pitch illuminated with bright stadium side lights and pristine sideline markers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCf9qqv8eOBWiAHLGvE4TfUaFjO9KYDFFB6ErtyfQW2HgExCw69-oQ7qCBShZ0Au0GirTIK0c6Rsb54YUindHe8KfsMC1O7bW6uJ0r4Yfjn-IRQbGl5e1Amqjo5GIn-rgstN8G0f6uwlQ_xWhgGrL22wD-TycIhIQBj5Cn8ngtkWGgRHI5YQtE6pc6Np0FXsTvNt4ntCd6mM0LIqhMVnlQdhJTFQUFOmJqht1rC9-J"/>
+<span class="absolute bottom-1 left-1.5 font-label-sm text-label-sm text-white font-bold drop-shadow">Goal</span>
+</button>
+<button class="gallery-thumb group relative aspect-video rounded-xl overflow-hidden bg-surface-variant shadow-sm transition-all duration-300 focus:outline-none ring-0 opacity-80 hover:opacity-100 hover:scale-105" onclick="updateGallery(2, this)" type="button">
+<img alt="Dugout Thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Covered modern wooden spectator bench and player dugout cabin beside green turf arena with water dispensers, tactical board, and equipment racks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWAxbfRdVwvEntZTUz9MuFk4HZsXEi3kRs5xgnhrxbSAW-XP1b2UQzWoCNNyvshT8R_hv04oigM-ervG1dtnUoIc079fbybslz6NgIRy1DYzfKVoxfiORpWamPBdSECI9YKRD6owNNq7Fgy7_Xr2bGH_CprUpkY0NShn-6qmwMnHu_VVk6w0L1nCLYq1k7sjUnQSMGWT5M0NBaMQwIh2qZPkVVbrVMMSWbcd3RTklK"/>
+<span class="absolute bottom-1 left-1.5 font-label-sm text-label-sm text-white font-bold drop-shadow">Dugout</span>
+</button>
+<button class="gallery-thumb group relative aspect-video rounded-xl overflow-hidden bg-surface-variant shadow-sm transition-all duration-300 focus:outline-none ring-0 opacity-80 hover:opacity-100 hover:scale-105" onclick="updateGallery(3, this)" type="button">
+<img alt="Night View Thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Wide dramatic aerial view of two adjacent artificial turf pitches under powerful tall vertical LED floodlight towers against starry night sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsm2boHOEG_9HqJiGBIJ2p3LA_iAFzGPCSVUcwIA6m2CV31t3k8k0lmXh4OxsU6_DA8z_06WKF-gUuqOzshDfotdwtp3web-ojh7CfuLCFXT14YLaCwZFifxGuk69hTndV3DoIQJYoMmmCVFaJep78rdzsTwO-iaCQcpYUbD2SunFp2Zf6wENSfgE_ydYqUIHmd92t-gcW5_1EmF1GkPTqqCW_NuLiw3BE6Hd1QyzX"/>
+<span class="absolute bottom-1 left-1.5 font-label-sm text-label-sm text-white font-bold drop-shadow">Night</span>
+</button>
+<button class="gallery-thumb group relative aspect-video rounded-xl overflow-hidden bg-surface-variant shadow-sm transition-all duration-300 focus:outline-none ring-0 opacity-80 hover:opacity-100 hover:scale-105" onclick="updateGallery(4, this)" type="button">
+<img alt="Parking Thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Paved brightly lit parking facility and welcoming glass lounge entrance gate of Greenfield sports arena with player car parking spots and motorcycle bays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC12RAn_ZJAx60BSjEcdIaokJfy-3aEEniZ32sTEK3OvTKygaLb-7a64l_ZmJynuyqJAN4_PNRZbXGqRUiAdNJtzP11ZDW6_DAB9B6X28viI62M1KQYr46pSN3bcSi_pz3DQ2UtlWOVugvENV3SG7yYmLPpxbDJWrutBSVzZ4TnccAUn24SNXp7ZIdxd4v1u-7cszHfR6VbjxUBgvVxE45sdDlvOU_L0mgiX41tWXwh"/>
+<span class="absolute bottom-1 left-1.5 font-label-sm text-label-sm text-white font-bold drop-shadow">Parking</span>
+</button>
+</div>
+</div>
+<!-- Overview, Pricing & Quick Confirmation Glass Card (5 cols desktop) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Main Pitch Info Container -->
+<div class="p-space-lg rounded-2xl bg-white/85 shadow-lg flex flex-col gap-space-md backdrop-blur-2xl border border-white/80 relative transition-all duration-300 hover:shadow-xl">
+<div class="absolute -top-px left-8 right-8 h-px bg-gradient-to-r from-transparent via-gold-champagne/40 to-transparent"></div>
+<!-- Title & Badges -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 text-gold-bronze font-label-sm text-label-sm font-extrabold uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px] text-emerald-deep">sports_soccer</span>
+                Box Cricket &amp; Football
+              </span>
+<span class="inline-flex items-center gap-1.5 text-amber-900 bg-gold-light/80 border border-amber-300/60 px-3 py-1 rounded-full font-label-md text-label-md font-bold shadow-xs transition-transform hover:scale-105 duration-200">
+<span class="material-symbols-outlined text-gold-warm text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                4.8
+                <span class="text-on-surface-variant font-normal">(312 reviews)</span>
+</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-emerald-deep tracking-tight leading-tight font-extrabold">
+              Greenfield Arena
+            </h1>
+<p class="font-title-md text-title-md text-emerald-rich font-semibold">
+              Court A · 5-a-Side Professional
+            </p>
+</div>
+<!-- Location & Transit info with hover card lift -->
+<div class="p-space-sm rounded-xl bg-cream-surface/80 border border-amber-900/10 flex flex-col gap-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:bg-cream-surface">
+<div class="flex items-start gap-2 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-emerald-deep text-[20px] shrink-0 mt-0.5">location_on</span>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Koodal Nagar Ring Road, Madurai</span>
+<span class="text-label-sm font-label-sm text-outline">Near Meenakshi Mission Flyover · 2.4 km from City Center</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md pt-2 text-label-md font-label-md text-on-surface border-t border-amber-900/10">
+<span class="flex items-center gap-1 text-gold-bronze font-semibold transition-transform hover:translate-x-0.5 duration-200">
+<span class="material-symbols-outlined text-[16px]">navigation</span>
+                8 mins drive
+              </span>
+<span class="flex items-center gap-1 text-emerald-rich font-semibold transition-transform hover:translate-x-0.5 duration-200">
+<span class="material-symbols-outlined text-[16px]">local_parking</span>
+                Free Valet &amp; Bike Stand
+              </span>
+</div>
+</div>
+<!-- Pricing Spotlight with Subtle Shimmer Glow -->
+<div class="p-space-md rounded-xl bg-gradient-to-br from-gold-light/60 via-cream-surface to-white border border-amber-200/80 flex items-center justify-between shadow-xs transition-all duration-300 hover:shadow-md hover:border-amber-300">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-gold-bronze uppercase tracking-widest font-bold">Slot Price</span>
+<div class="flex items-baseline gap-1">
+<span class="font-numeric-price text-numeric-price text-emerald-deep font-extrabold">₹1,200</span>
+<span class="font-label-md text-label-md text-outline">/ 60 mins</span>
+</div>
+<span class="text-label-sm text-gold-bronze font-bold">15% OFF for morning matches</span>
+</div>
+<div class="text-right">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#059669] text-white font-label-sm text-label-sm font-bold shadow-sm shadow-emerald-600/20 transition-transform duration-300 hover:scale-105"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span></span><span>8 Slots Left Today</span></div>
+<p class="font-label-sm text-label-sm text-outline mt-1">Instant confirmation</p>
+</div>
+</div>
+<!-- Quick Actions Button Group -->
+<div class="flex flex-col sm:flex-row gap-space-sm pt-1">
+<a class="shimmer-button flex-1 flex items-center justify-center gap-2 py-3 px-space-md rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-label-lg text-label-lg font-bold shadow-lg shadow-emerald-600/30 active:scale-[0.98] transition-all duration-300 hover:scale-[1.02]" data-path="slot-booking" href="#">
+<span class="material-symbols-outlined text-[20px] text-gold-champagne">calendar_month</span>
+<span>Select Slots &amp; Book Now</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<button class="px-4 py-3 rounded-xl bg-cream-surface hover:bg-amber-100/60 text-emerald-deep font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 border border-amber-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md active:scale-95" onclick="document.getElementById('location-section').scrollIntoView({behavior: 'smooth'})" type="button">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Directions</span>
+</button>
+</div>
+<!-- Guarantee micro-bar -->
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm px-1">
+<span class="flex items-center gap-1 transition-colors hover:text-emerald-deep">
+<span class="material-symbols-outlined text-emerald-deep text-[16px]">verified_user</span>
+              100% Refund on 2hr prior cancellation
+            </span>
+<span class="flex items-center gap-1 transition-colors hover:text-gold-bronze">
+<span class="material-symbols-outlined text-gold-warm text-[16px]">bolt</span>
+              Zero Booking Fee
+            </span>
+</div>
+</div>
+<!-- Today's Upcoming Quick Slots Widget with Interactive Selector -->
+<div class="p-space-md rounded-2xl bg-white/80 shadow-md flex flex-col gap-space-xs backdrop-blur-2xl border border-white/80 transition-all duration-300 hover:shadow-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-emerald-deep text-[18px]">schedule</span>
+<span class="font-title-md text-title-md text-emerald-deep font-bold">Fast Slot Selection</span>
+</div>
+<span class="font-label-sm text-label-sm text-gold-bronze font-bold uppercase tracking-wider">Today, 24 Oct</span>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-2" id="quick-slots-container">
+<button class="slot-pill group p-2.5 rounded-xl bg-cream-surface text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md border border-amber-900/10 hover:border-emerald-400 active:scale-95" onclick="selectQuickSlot(this, '06:00 PM - 07:00 PM', '₹1,200')" type="button">
+<span class="font-label-sm text-label-sm block opacity-70">Evening</span>
+<span class="font-numeric-slot text-numeric-slot font-bold block">06:00 PM</span>
+<span class="font-label-sm text-label-sm text-emerald-deep font-bold slot-status">₹1,200</span>
+</button>
+<button class="slot-pill group p-2.5 rounded-xl bg-[#059669] text-white text-left shadow-md shadow-emerald-600/25 ring-2 ring-emerald-300 transition-all duration-200 hover:-translate-y-0.5 active:scale-95" onclick="selectQuickSlot(this, '07:00 PM - 08:00 PM', '₹1,200')" type="button">
+<span class="font-label-sm text-label-sm block text-gold-light/90">Prime Peak</span>
+<span class="font-numeric-slot text-numeric-slot font-bold block">07:00 PM</span>
+<span class="font-label-sm text-label-sm text-gold-champagne font-bold slot-status">Selected</span>
+</button>
+<button class="slot-pill group p-2.5 rounded-xl bg-cream-surface text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md border border-amber-900/10 hover:border-emerald-400 active:scale-95" onclick="selectQuickSlot(this, '08:00 PM - 09:00 PM', '₹1,400')" type="button">
+<span class="font-label-sm text-label-sm block opacity-70">Night Rush</span>
+<span class="font-numeric-slot text-numeric-slot font-bold block">08:00 PM</span>
+<span class="font-label-sm text-label-sm text-emerald-deep font-bold slot-status">₹1,400</span>
+</button>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant pt-2">
+<span id="selected-slot-feedback">Selected: <strong class="text-emerald-deep">07:00 PM - 08:00 PM</strong></span>
+<a class="text-emerald-deep font-bold hover:underline flex items-center gap-0.5 transition-transform hover:translate-x-1 duration-200" data-path="slot-booking" href="#">
+              View All 18 Slots <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Facilities & Amenities Section: Color-Coded Glass Bento with Icon Rotation & Hover Lift -->
+<div class="mb-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-gold-bronze font-extrabold">Arena Standard · Grandeur Facilities</span>
+<h2 class="font-headline-md text-headline-md text-emerald-deep font-extrabold">Facilities &amp; Amenities</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Every booking includes complimentary player equipment, verified sanitization, and high-lumen floodlit play.
+        </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-space-sm"><div class="p-space-md rounded-2xl bg-white/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-300/80 flex flex-col items-center text-center group backdrop-blur-2xl border border-white/80 cursor-pointer"><div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-deep flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 border border-emerald-100 shadow-xs"><span class="material-symbols-outlined text-[26px]">local_parking</span></div><span class="font-title-md text-title-md text-emerald-deep font-bold leading-tight">Free Parking</span><span class="font-label-sm text-label-sm text-outline mt-0.5">Car &amp; Bike Valet</span></div><div class="p-space-md rounded-2xl bg-white/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300 flex flex-col items-center text-center group backdrop-blur-2xl border border-amber-200/60 ring-1 ring-gold-warm/20 cursor-pointer"><div class="w-12 h-12 rounded-xl bg-gold-light text-amber-900 flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 border border-amber-300/60 shadow-xs"><span class="material-symbols-outlined text-[26px]">shower</span></div><span class="font-title-md text-title-md text-emerald-deep font-bold leading-tight">Sanitized Showers</span><span class="font-label-sm text-label-sm text-gold-bronze font-bold mt-0.5">VIP Clean &amp; WC</span></div><div class="p-space-md rounded-2xl bg-white/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300 flex flex-col items-center text-center group backdrop-blur-2xl border border-amber-200/60 ring-1 ring-gold-warm/20 cursor-pointer"><div class="w-12 h-12 rounded-xl bg-gold-light text-amber-900 flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 border border-amber-300/60 shadow-xs"><span class="material-symbols-outlined text-[26px]">wb_incandescent</span></div><span class="font-title-md text-title-md text-emerald-deep font-bold leading-tight">Floodlights</span><span class="font-label-sm text-label-sm text-gold-bronze font-bold mt-0.5">500 Lux Night Pro</span></div><div class="p-space-md rounded-2xl bg-white/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300 flex flex-col items-center text-center group backdrop-blur-2xl border border-amber-200/60 ring-1 ring-gold-warm/20 cursor-pointer"><div class="w-12 h-12 rounded-xl bg-gold-light text-amber-900 flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 border border-amber-300/60 shadow-xs"><span class="material-symbols-outlined text-[26px]">chair</span></div><span class="font-title-md text-title-md text-emerald-deep font-bold leading-tight">Dugout Cabin</span><span class="font-label-sm text-label-sm text-gold-bronze font-bold mt-0.5">Seats 20 Players</span></div><div class="p-space-md rounded-2xl bg-white/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-300 flex flex-col items-center text-center group backdrop-blur-2xl border border-white/80 cursor-pointer"><div class="w-12 h-12 rounded-xl bg-[#059669] text-white flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 shadow-sm"><span class="material-symbols-outlined text-[26px]">sports_soccer</span></div><span class="font-title-md text-title-md text-emerald-deep font-bold leading-tight">Match Balls</span><span class="font-label-sm text-label-sm text-outline mt-0.5">2 Balls &amp; Bibs Set</span></div><div class="p-space-md rounded-2xl bg-white/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300 flex flex-col items-center text-center group backdrop-blur-2xl border border-white/80 cursor-pointer"><div class="w-12 h-12 rounded-xl bg-amber-50 text-gold-bronze flex items-center justify-center mb-2.5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 border border-amber-200 shadow-xs"><span class="material-symbols-outlined text-[26px]">local_cafe</span></div><span class="font-title-md text-title-md text-emerald-deep font-bold leading-tight">Juice &amp; Water</span><span class="font-label-sm text-label-sm text-outline mt-0.5">Chilled Hydration</span></div></div>
+</div>
+<!-- Detailed Tabs & Content Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Left Column: Tabs Content (8 cols desktop) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Interactive Pill Switcher with Animated Pill Transition -->
+<div class="flex items-center gap-2 p-1.5 rounded-2xl bg-white/85 shadow-sm overflow-x-auto backdrop-blur-2xl border border-white/80">
+<button class="arena-tab px-space-md py-2.5 rounded-xl font-label-lg text-label-lg font-bold bg-emerald-deep text-white shadow-md transition-all duration-300 whitespace-nowrap active:scale-95" onclick="switchTab('about', this)" type="button">
+            About Pitch &amp; Specs
+          </button>
+<button class="arena-tab px-space-md py-2.5 rounded-xl font-label-lg text-label-lg font-semibold text-on-surface-variant hover:text-emerald-deep transition-all duration-300 whitespace-nowrap active:scale-95" onclick="switchTab('pricing', this)" type="button">
+            Pricing &amp; Discounts
+          </button>
+<button class="arena-tab px-space-md py-2.5 rounded-xl font-label-lg text-label-lg font-semibold text-on-surface-variant hover:text-emerald-deep transition-all duration-300 whitespace-nowrap active:scale-95" onclick="switchTab('cancellation', this)" type="button">
+            Cancellation Policy
+          </button>
+<button class="arena-tab px-space-md py-2.5 rounded-xl font-label-lg text-label-lg font-semibold text-on-surface-variant hover:text-emerald-deep transition-all duration-300 whitespace-nowrap active:scale-95" onclick="switchTab('rules', this)" type="button">
+            Turf Rules
+          </button>
+</div>
+<!-- TAB 1: About Pitch -->
+<div class="tab-pane flex flex-col gap-space-md p-space-lg rounded-2xl bg-white/80 shadow-md backdrop-blur-2xl border border-white/80 relative transition-all duration-300" id="tab-about">
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-gold-bronze font-extrabold">Technical Specifications</span>
+<h3 class="font-headline-sm text-headline-sm text-emerald-deep font-bold">Pitch Dimensions &amp; Surface Engineering</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+              Greenfield Arena Court A has been developed to certified 5-a-side and 6-a-side dimensions, engineered using imported 50mm diamond-shaped monofilament synthetic yarn. Backed with high-resilience SBR rubber pellets and silica sand layer, this surface provides optimal foot traction, non-abrasive slide protection, and pristine ball bounce dynamics.
+            </p>
+</div>
+<!-- Technical Specs Metric Cards with Hover Elevation and Border Gleam -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm pt-2">
+<div class="p-space-sm rounded-xl bg-cream-surface/90 border border-amber-900/10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-emerald-400 group cursor-default">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Dimensions</span>
+<span class="font-headline-sm text-headline-sm text-emerald-deep font-extrabold group-hover:text-[#059669] transition-colors">90 × 60 ft</span>
+<span class="font-label-sm text-label-sm text-gold-bronze font-bold">5v5 / 6v6 Football</span>
+</div>
+<div class="p-space-sm rounded-xl bg-cream-surface/90 border border-amber-900/10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-emerald-400 group cursor-default">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Pile Height</span>
+<span class="font-headline-sm text-headline-sm text-emerald-deep font-extrabold group-hover:text-[#059669] transition-colors">50 mm</span>
+<span class="font-label-sm text-label-sm text-gold-bronze font-bold">Imported Monofilament</span>
+</div>
+<div class="p-space-sm rounded-xl bg-cream-surface/90 border border-amber-900/10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-emerald-400 group cursor-default">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Lighting Lux</span>
+<span class="font-headline-sm text-headline-sm text-emerald-deep font-extrabold group-hover:text-[#059669] transition-colors">480+ Lux</span>
+<span class="font-label-sm text-label-sm text-gold-bronze font-bold">Shadowless High Mast</span>
+</div>
+<div class="p-space-sm rounded-xl bg-cream-surface/90 border border-amber-900/10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-emerald-400 group cursor-default">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Infill Cushion</span>
+<span class="font-headline-sm text-headline-sm text-emerald-deep font-extrabold group-hover:text-[#059669] transition-colors">12 kg/sqm</span>
+<span class="font-label-sm text-label-sm text-gold-bronze font-bold">Knee Injury Defense</span>
+</div>
+</div>
+<!-- Suitable Sports Grid -->
+<div class="pt-2 flex flex-col gap-2">
+<span class="font-label-md text-label-md text-emerald-deep font-bold uppercase tracking-widest">Supported Sports &amp; Formats</span>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-surface text-emerald-deep border border-amber-900/10 font-label-md text-label-md font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs">
+<span class="material-symbols-outlined text-[16px] text-emerald-rich">sports_soccer</span>
+                5-a-Side &amp; 6-a-Side Football
+              </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-surface text-emerald-deep border border-amber-900/10 font-label-md text-label-md font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs">
+<span class="material-symbols-outlined text-[16px] text-gold-warm">sports_cricket</span>
+                Box Cricket with Net Ceiling
+              </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-surface text-emerald-deep border border-amber-900/10 font-label-md text-label-md font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs">
+<span class="material-symbols-outlined text-[16px] text-emerald-rich">fitness_center</span>
+                Athletic Conditioning &amp; Agility Drills
+              </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-surface text-emerald-deep border border-amber-900/10 font-label-md text-label-md font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs">
+<span class="material-symbols-outlined text-[16px] text-gold-bronze">corporate_fare</span>
+                Corporate Weekend Tournaments
+              </span>
+</div>
+</div>
+</div>
+<!-- TAB 2: Pricing & Discounts (Initially hidden) -->
+<div class="tab-pane hidden flex flex-col gap-space-md p-space-lg rounded-2xl bg-white/80 shadow-md backdrop-blur-2xl border border-white/80 transition-all duration-300" id="tab-pricing">
+<h3 class="font-headline-sm text-headline-sm text-emerald-deep font-bold">Standard Pricing Tier Matrix</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md">
+<thead>
+<tr class="border-b border-amber-900/10">
+<th class="py-2.5 px-3 font-label-md text-label-md text-emerald-deep font-bold">Time Window</th>
+<th class="py-2.5 px-3 font-label-md text-label-md text-emerald-deep font-bold">Weekday (Mon - Thu)</th>
+<th class="py-2.5 px-3 font-label-md text-label-md text-emerald-deep font-bold">Weekend (Fri - Sun)</th>
+<th class="py-2.5 px-3 font-label-md text-label-md text-emerald-deep font-bold">Lighting</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-amber-900/5">
+<tr class="hover:bg-cream-surface/60 transition-colors">
+<td class="py-3 px-3 font-semibold text-on-surface">Morning (06:00 AM – 11:00 AM)</td>
+<td class="py-3 px-3 text-emerald-deep font-bold">₹1,000 / hr</td>
+<td class="py-3 px-3 text-emerald-deep font-bold">₹1,200 / hr</td>
+<td class="py-3 px-3 text-outline">Natural Daylight</td>
+</tr>
+<tr class="hover:bg-cream-surface/60 transition-colors">
+<td class="py-3 px-3 font-semibold text-on-surface">Afternoon (11:00 AM – 04:00 PM)</td>
+<td class="py-3 px-3 text-emerald-deep font-bold">₹900 / hr <span class="text-label-sm font-label-sm text-amber-900 bg-gold-light px-1.5 py-0.5 rounded font-bold">Happy Hours</span></td>
+<td class="py-3 px-3 text-emerald-deep font-bold">₹1,100 / hr</td>
+<td class="py-3 px-3 text-outline">Natural Daylight</td>
+</tr>
+<tr class="hover:bg-cream-surface/60 transition-colors">
+<td class="py-3 px-3 font-semibold text-on-surface">Prime Floodlight (06:00 PM – 12:00 AM)</td>
+<td class="py-3 px-3 text-emerald-deep font-bold">₹1,200 / hr</td>
+<td class="py-3 px-3 text-emerald-deep font-bold">₹1,400 / hr</td>
+<td class="py-3 px-3 text-gold-bronze font-bold">High-Lux LED included</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Promo Coupon Banner -->
+<div class="p-space-md rounded-xl bg-gradient-to-r from-gold-light via-cream-surface to-white border border-amber-300/80 flex items-center justify-between shadow-xs transition-transform duration-300 hover:shadow-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-gold-warm text-[28px] animate-bounce">local_activity</span>
+<div>
+<span class="font-title-md text-title-md text-emerald-deep font-extrabold block">Use Code: GREEN15</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Get 15% instant reduction on slots between 6 AM and 10 AM</span>
+</div>
+</div>
+<button class="shimmer-button px-4 py-2 rounded-xl bg-emerald-deep text-white shadow-sm font-label-md text-label-md font-bold hover:bg-emerald-rich active:scale-95 transition-all" onclick="copyPromoCode('GREEN15', this)" type="button">
+              Copy Code
+            </button>
+</div>
+</div>
+<!-- TAB 3: Cancellation Policy (Initially hidden) -->
+<div class="tab-pane hidden flex flex-col gap-space-md p-space-lg rounded-2xl bg-white/80 shadow-md backdrop-blur-2xl border border-white/80 transition-all duration-300" id="tab-cancellation">
+<h3 class="font-headline-sm text-headline-sm text-emerald-deep font-bold">Easy Cancellation &amp; Rescheduling Rules</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="p-space-md rounded-xl bg-cream-surface/90 border border-amber-900/10 flex flex-col gap-1 transition-transform hover:-translate-y-1 duration-200">
+<span class="w-8 h-8 rounded-full bg-emerald-deep flex items-center justify-center text-white font-bold shadow-xs">1</span>
+<span class="font-title-md text-title-md text-emerald-deep font-bold mt-1">&gt; 2 Hours Before</span>
+<span class="font-headline-sm text-headline-sm text-emerald-deep font-extrabold">100% Refund</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Direct credit to your original payment method or wallet instantly.</span>
+</div>
+<div class="p-space-md rounded-xl bg-cream-surface/90 border border-amber-900/10 flex flex-col gap-1 transition-transform hover:-translate-y-1 duration-200">
+<span class="w-8 h-8 rounded-full bg-gold-light flex items-center justify-center text-amber-900 font-bold border border-amber-300 shadow-xs">2</span>
+<span class="font-title-md text-title-md text-emerald-deep font-bold mt-1">1 - 2 Hours Before</span>
+<span class="font-headline-sm text-headline-sm text-gold-warm font-extrabold">50% Wallet Credit</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Reschedule token valid for 30 days at Greenfield Arena.</span>
+</div>
+<div class="p-space-md rounded-xl bg-cream-surface/90 border border-amber-900/10 flex flex-col gap-1 transition-transform hover:-translate-y-1 duration-200">
+<span class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-800 font-bold shadow-xs">3</span>
+<span class="font-title-md text-title-md text-emerald-deep font-bold mt-1">&lt; 1 Hour Before</span>
+<span class="font-headline-sm text-headline-sm text-error font-extrabold">No Refund</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Slot cannot be released on short notice to waiting athletes.</span>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-emerald-50 text-emerald-950 border border-emerald-200 text-body-md font-body-md flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-deep text-[20px]">rainy</span>
+<span><strong>Weather Guarantee:</strong> In case of torrential unplayable rains, full rescheduling is granted without penalty.</span>
+</div>
+</div>
+<!-- TAB 4: Turf Rules (Initially hidden) -->
+<div class="tab-pane hidden flex flex-col gap-space-md p-space-lg rounded-2xl bg-white/80 shadow-md backdrop-blur-2xl border border-white/80 transition-all duration-300" id="tab-rules">
+<h3 class="font-headline-sm text-headline-sm text-emerald-deep font-bold">Arena Conduct &amp; Footwear Guidelines</h3>
+<ul class="flex flex-col gap-2.5 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-emerald-deep text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span><strong>Allowed Footwear:</strong> Turf shoes with flat rubber studs (TF), indoor court sneakers, or running shoes.</span>
+</li>
+<li class="flex items-start gap-2 text-error">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">cancel</span>
+<span><strong>Strictly Prohibited:</strong> Metal cleats and hard-ground long molded studs (FG) to prevent turf fiber damage.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-emerald-deep text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span>Please arrive 10 minutes prior to warm up in the designated dugout section.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-emerald-deep text-[20px] shrink-0 mt-0.5">check_circle</span>
+<span>Food, chewing gum, and glass containers are strictly prohibited on the turf grass playing surface.</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Right Column: Location & Directions Map Bento (4 cols desktop) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md" id="location-section">
+<!-- Interactive Map Card with data-location -->
+<div class="p-space-md rounded-2xl bg-white/80 shadow-md flex flex-col gap-space-sm backdrop-blur-2xl border border-white/80 transition-all duration-300 hover:shadow-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-emerald-deep text-[20px]">explore_nearby</span>
+<h3 class="font-title-md text-title-md text-emerald-deep font-bold">Location &amp; Map</h3>
+</div>
+<span class="font-label-sm text-label-sm text-gold-bronze font-bold uppercase tracking-wider">Madurai Zone</span>
+</div>
+<!-- Static Map Target Div with Radar Pulsing Marker -->
+<div class="w-full h-52 bg-cover bg-center rounded-xl relative shadow-inner overflow-hidden group border border-amber-900/10 cursor-pointer" data-location="Koodal Nagar, Madurai, Tamil Nadu, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAz75JBC0YXLPEwtr4v3cWu23TsLq9hv3zsqP7-fczp6-q6jJ_P3Cs47tyHYBSyGxXKEgTpmDnTVlB2oA9N50NaoJlrBdkeGNKwv0QkPLoQZbvJ8CXkejDDotpPyNCiLgSMHQAJg6t0nK2Kvz6uYwQP7oG8GDWOJM-CPtnifEIV3d-XUtOznSAWPwJLW8bUfVYINK0joO6S8D9i9x_uPNTxYVyDaxxhkGIVUhFLNg1E')">
+<!-- Pin Overlay with Radar Pulse Rings -->
+<div class="absolute inset-0 bg-emerald-950/15 backdrop-blur-[0.5px] flex items-center justify-center transition-opacity group-hover:bg-emerald-950/10">
+<div class="relative flex flex-col items-center">
+<!-- Concentric Radar Echoes -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-emerald-400/40 radar-ring"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-emerald-500/25 radar-ring" style="animation-delay: 0.8s;"></div>
+<span class="material-symbols-outlined text-emerald-deep text-[42px] drop-shadow-xl z-10 transition-transform duration-300 group-hover:scale-110" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="px-2.5 py-1 rounded-md bg-white/95 text-emerald-deep font-label-sm text-label-sm font-extrabold shadow-md border border-amber-300 z-10 transition-transform duration-300 group-hover:scale-105">Greenfield Arena</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1 text-on-surface-variant font-body-md text-body-md">
+<p class="font-bold text-emerald-deep">Plot 44, Koodal Nagar Ring Road</p>
+<p class="text-label-sm font-label-sm text-outline">Opposite Meenakshi Sports Complex, Madurai 625018</p>
+</div>
+<!-- Transit Chips with subtle hover shift -->
+<div class="flex items-center justify-between text-label-sm font-label-sm bg-cream-surface p-2.5 rounded-xl border border-amber-900/10">
+<div class="flex items-center gap-1 transition-transform hover:translate-x-0.5">
+<span class="material-symbols-outlined text-gold-bronze text-[16px]">directions_car</span>
+<span class="font-medium text-on-surface">10 min from Periyar</span>
+</div>
+<div class="h-4 w-px bg-amber-900/15"></div>
+<div class="flex items-center gap-1 transition-transform hover:translate-x-0.5">
+<span class="material-symbols-outlined text-gold-bronze text-[16px]">two_wheeler</span>
+<span class="font-medium text-on-surface">6 min from Railway Stn</span>
+</div>
+</div>
+<!-- GPS Button with Smooth Hover Expand -->
+<a class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-cream-surface hover:bg-emerald-deep hover:text-white text-emerald-deep font-label-md text-label-md font-bold border border-amber-900/10 shadow-sm transition-all duration-300 hover:shadow-md hover:scale-[1.02] active:scale-95 group" href="https://maps.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:rotate-45">directions</span>
+<span>Get Turn-by-Turn GPS Directions</span>
+</a>
+</div>
+<!-- Host / Arena Manager Contact Glass Strip with Button Ripple and Elevation -->
+<div class="p-space-md rounded-2xl bg-white/80 shadow-md flex items-center justify-between backdrop-blur-2xl border border-white/80 transition-all duration-300 hover:shadow-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-emerald-deep flex items-center justify-center text-gold-champagne font-extrabold shadow-sm transition-transform hover:scale-105">
+              GA
+            </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-emerald-deep font-bold leading-tight">Murugan (Manager)</span>
+<span class="font-label-sm text-label-sm text-gold-bronze font-semibold">Replies within 5 mins</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Call arena" class="p-2 rounded-xl bg-cream-surface hover:bg-emerald-deep hover:text-white text-emerald-deep transition-all duration-200 active:scale-90 border border-amber-900/10 shadow-xs hover:shadow-md" type="button">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+<button aria-label="Message arena manager" class="p-2 rounded-xl bg-cream-surface hover:bg-emerald-deep hover:text-white text-emerald-deep transition-all duration-200 active:scale-90 border border-amber-900/10 shadow-xs hover:shadow-md" type="button">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Floating Glass Booking Dock on Desktop / Tablet with Ambient Floating Ease -->
+<aside aria-label="Quick Booking Summary" class="sticky bottom-4 z-30 w-full mt-space-lg animate-subtle-float">
+<div class="w-full max-w-5xl mx-auto p-space-sm sm:px-space-lg sm:py-space-md rounded-2xl bg-white/95 backdrop-blur-2xl shadow-[0_20px_48px_-8px_rgba(6,78,59,0.22)] flex flex-wrap items-center justify-between gap-space-md border border-white/95 ring-1 ring-gold-warm/25 relative transition-all duration-300 hover:shadow-[0_24px_56px_-6px_rgba(6,78,59,0.28)]">
+<div class="absolute -top-px left-12 right-12 h-px bg-gradient-to-r from-transparent via-gold-champagne/60 to-transparent"></div>
+<!-- Selected Details -->
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded-xl bg-emerald-deep text-gold-champagne flex items-center justify-center shrink-0 shadow-md transition-transform duration-300 hover:scale-105 hover:rotate-6">
+<span class="material-symbols-outlined text-[28px]">sports_soccer</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md font-extrabold text-emerald-deep truncate">Greenfield Court A</span>
+<span class="font-label-sm text-label-sm bg-gold-light text-amber-950 border border-amber-300 font-bold px-2 py-0.5 rounded-full shadow-xs">5v5 Turf</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>Today (24 Oct)</span>
+<span>•</span>
+<span class="font-bold text-emerald-deep transition-all" id="dock-slot-time">07:00 PM - 08:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Pricing & Continue Flow with Animated Shimmer Sheen Button -->
+<div class="flex items-center gap-space-md shrink-0">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-gold-bronze uppercase tracking-widest font-bold">Total Payable</span>
+<div class="flex items-baseline gap-1 justify-end">
+<span class="font-numeric-price text-numeric-price text-emerald-deep font-extrabold transition-all" id="dock-slot-price">₹1,200</span>
+<span class="font-label-sm text-label-sm text-outline font-normal">incl. tax</span>
+</div>
+</div>
+<a class="shimmer-button flex items-center gap-2 px-space-xl py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-label-lg text-label-lg font-bold shadow-lg shadow-emerald-600/35 active:scale-95 transition-all duration-300 hover:scale-[1.03] group" data-path="slot-booking" href="#">
+<span>Proceed to Slots</span>
+<span class="material-symbols-outlined text-[20px] text-gold-champagne transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+  // Tab Switching Micro-interaction with smooth fade
+  function switchTab(tabId, btnElement) {
+    const tabs = document.querySelectorAll('.arena-tab');
+    const panes = document.querySelectorAll('.tab-pane');
+
+    tabs.forEach(tab => {
+      tab.classList.remove('bg-emerald-deep', 'text-white', 'shadow-md');
+      tab.classList.add('text-on-surface-variant');
+    });
+
+    panes.forEach(pane => {
+      pane.classList.add('hidden');
+    });
+
+    btnElement.classList.add('bg-emerald-deep', 'text-white', 'shadow-md');
+    btnElement.classList.remove('text-on-surface-variant');
+
+    const activePane = document.getElementById('tab-' + tabId);
+    if (activePane) {
+      activePane.classList.remove('hidden');
+      activePane.style.opacity = '0';
+      activePane.style.transform = 'translateY(4px)';
+      requestAnimationFrame(() => {
+        activePane.style.transition = 'opacity 0.25s ease-out, transform 0.25s ease-out';
+        activePane.style.opacity = '1';
+        activePane.style.transform = 'translateY(0)';
+      });
+    }
+  }
+
+  // Quick Slot Selector Micro-interaction
+  function selectQuickSlot(button, slotTime, price) {
+    const pills = document.querySelectorAll('#quick-slots-container .slot-pill');
+    pills.forEach(pill => {
+      pill.classList.remove('bg-[#059669]', 'text-white', 'shadow-md', 'shadow-emerald-600/25', 'ring-2', 'ring-emerald-300');
+      pill.classList.add('bg-cream-surface', 'border', 'border-amber-900/10');
+      
+      const badge = pill.querySelector('.font-label-sm:first-child');
+      if (badge) badge.classList.remove('text-gold-light/90');
+      
+      const statusText = pill.querySelector('.slot-status');
+      if (statusText) {
+        if (statusText.textContent === 'Selected') {
+          statusText.textContent = pill.dataset.price || '₹1,200';
+        }
+        statusText.classList.remove('text-gold-champagne');
+        statusText.classList.add('text-emerald-deep');
+      }
+    });
+
+    button.classList.remove('bg-cream-surface', 'border', 'border-amber-900/10');
+    button.classList.add('bg-[#059669]', 'text-white', 'shadow-md', 'shadow-emerald-600/25', 'ring-2', 'ring-emerald-300');
+
+    const topBadge = button.querySelector('.font-label-sm:first-child');
+    if (topBadge) topBadge.classList.add('text-gold-light/90');
+
+    const currentStatus = button.querySelector('.slot-status');
+    if (currentStatus) {
+      currentStatus.textContent = 'Selected';
+      currentStatus.classList.remove('text-emerald-deep');
+      currentStatus.classList.add('text-gold-champagne');
+    }
+
+    const feedback = document.getElementById('selected-slot-feedback');
+    const dockTime = document.getElementById('dock-slot-time');
+    const dockPrice = document.getElementById('dock-slot-price');
+
+    if (feedback) feedback.innerHTML = `Selected: <strong class="text-emerald-deep">${slotTime}</strong>`;
+    if (dockTime) dockTime.textContent = slotTime;
+    if (dockPrice && price) dockPrice.textContent = price;
+  }
+
+  // Media Gallery Selector Micro-interaction
+  const galleryImages = [
+    {
+      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCNGEc3U3ouaymfzqR9RVaCkS45BtWbYGBIZBbYOzSgszlWKQLoeJGWFJKZgcBg9AszSRzFu_VyJ9SU3nNEHQBVz0Hg80y9L0l_IH8dJHkgOXkjKEzsRXxRwVrjFhYrGlmAwKs3NqEwShcY4hJ5hPkOJWSvRmvYaYRMBLX8y7IsExfDoyTiJ7stWpVXLRiIPEuyJ0u7ORkvGuOyKbkeUl6JpeznCHlMmQJUFMDprqvf",
+      alt: "A cinematic night-time landscape photograph of Greenfield Arena 5-a-side artificial football turf pitch in Madurai, glowing under vivid LED floodlights. Crisp white court markings and center circle on immaculate 50mm green synthetic grass with rubber infill. Goalpost with white net at far end, player bench dugout on side, surrounded by tall black perimeter netting against a twilight dark navy sky with warm ambient perimeter lights.",
+      label: "1 / 5"
+    },
+    {
+      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuDCf9qqv8eOBWiAHLGvE4TfUaFjO9KYDFFB6ErtyfQW2HgExCw69-oQ7qCBShZ0Au0GirTIK0c6Rsb54YUindHe8KfsMC1O7bW6uJ0r4Yfjn-IRQbGl5e1Amqjo5GIn-rgstN8G0f6uwlQ_xWhgGrL22wD-TycIhIQBj5Cn8ngtkWGgRHI5YQtE6pc6Np0FXsTvNt4ntCd6mM0LIqhMVnlQdhJTFQUFOmJqht1rC9-J",
+      alt: "Goal post view with modern hexagonal white mesh net on synthetic turf pitch illuminated with bright stadium side lights and pristine sideline markers.",
+      label: "2 / 5"
+    },
+    {
+      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuBWAxbfRdVwvEntZTUz9MuFk4HZsXEi3kRs5xgnhrxbSAW-XP1b2UQzWoCNNyvshT8R_hv04oigM-ervG1dtnUoIc079fbybslz6NgIRy1DYzfKVoxfiORpWamPBdSECI9YKRD6owNNq7Fgy7_Xr2bGH_CprUpkY0NShn-6qmwMnHu_VVk6w0L1nCLYq1k7sjUnQSMGWT5M0NBaMQwIh2qZPkVVbrVMMSWbcd3RTklK",
+      alt: "Covered modern wooden spectator bench and player dugout cabin beside green turf arena with water dispensers, tactical board, and equipment racks.",
+      label: "3 / 5"
+    },
+    {
+      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCsm2boHOEG_9HqJiGBIJ2p3LA_iAFzGPCSVUcwIA6m2CV31t3k8k0lmXh4OxsU6_DA8z_06WKF-gUuqOzshDfotdwtp3web-ojh7CfuLCFXT14YLaCwZFifxGuk69hTndV3DoIQJYoMmmCVFaJep78rdzsTwO-iaCQcpYUbD2SunFp2Zf6wENSfgE_ydYqUIHmd92t-gcW5_1EmF1GkPTqqCW_NuLiw3BE6Hd1QyzX",
+      alt: "Wide dramatic aerial view of two adjacent artificial turf pitches under powerful tall vertical LED floodlight towers against starry night sky.",
+      label: "4 / 5"
+    },
+    {
+      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuC12RAn_ZJAx60BSjEcdIaokJfy-3aEEniZ32sTEK3OvTKygaLb-7a64l_ZmJynuyqJAN4_PNRZbXGqRUiAdNJtzP11ZDW6_DAB9B6X28viI62M1KQYr46pSN3bcSi_pz3DQ2UtlWOVugvENV3SG7yYmLPpxbDJWrutBSVzZ4TnccAUn24SNXp7ZIdxd4v1u-7cszHfR6VbjxUBgvVxE45sdDlvOU_L0mgiX41tWXwh",
+      alt: "Paved brightly lit parking facility and welcoming glass lounge entrance gate of Greenfield sports arena with player car parking spots and motorcycle bays.",
+      label: "5 / 5"
+    }
+  ];
+
+  function updateGallery(index, thumbBtn) {
+    const mainImg = document.getElementById('main-gallery-image');
+    const counter = document.getElementById('photo-counter');
+    const thumbs = document.querySelectorAll('.gallery-thumb');
+
+    thumbs.forEach(t => {
+      t.classList.remove('ring-2', 'ring-emerald-deep', 'ring-offset-2', 'ring-offset-cream-base', 'scale-[1.02]');
+      t.classList.add('opacity-80', 'ring-0');
+    });
+
+    thumbBtn.classList.add('ring-2', 'ring-emerald-deep', 'ring-offset-2', 'ring-offset-cream-base', 'scale-[1.02]');
+    thumbBtn.classList.remove('opacity-80', 'ring-0');
+
+    if (mainImg && galleryImages[index]) {
+      mainImg.style.transition = 'opacity 0.25s ease-in-out';
+      mainImg.style.opacity = '0.3';
+      setTimeout(() => {
+        mainImg.src = galleryImages[index].src;
+        mainImg.setAttribute('data-alt', galleryImages[index].alt);
+        mainImg.style.opacity = '1';
+      }, 150);
+
+      if (counter) counter.textContent = galleryImages[index].label;
+    }
+  }
+
+  // Copy Promo Code Feedback
+  function copyPromoCode(code, btn) {
+    navigator.clipboard.writeText(code).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copied! ✓';
+      btn.classList.add('bg-gold-light', 'text-amber-950');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('bg-gold-light', 'text-amber-950');
+      }, 2000);
+    }).catch(() => {
+      btn.textContent = 'Code: ' + code;
+    });
+  }
+
+  // Share Tooltip feedback
+  function triggerShareTooltip(btn) {
+    const tooltip = document.getElementById('share-tooltip');
+    if (tooltip) {
+      tooltip.classList.remove('opacity-0', 'scale-90');
+      tooltip.classList.add('opacity-100', 'scale-100');
+      setTimeout(() => {
+        tooltip.classList.add('opacity-0', 'scale-90');
+        tooltip.classList.remove('opacity-100', 'scale-100');
+      }, 2000);
+    }
+  }
+
+  // Favorite button interactive heart animation
+  const favBtn = document.getElementById('favorite-btn');
+  const favIcon = document.getElementById('fav-icon');
+  if (favBtn && favIcon) {
+    let favorited = true;
+    favBtn.addEventListener('click', () => {
+      favorited = !favorited;
+      favIcon.classList.remove('animate-heart-pop');
+      void favIcon.offsetWidth; // trigger reflow
+      favIcon.classList.add('animate-heart-pop');
+
+      const count = document.getElementById('fav-count');
+      if (favorited) {
+        favBtn.classList.add('bg-rose-50');
+        favIcon.style.fontVariationSettings = "'FILL' 1";
+        favIcon.classList.add('text-rose-600');
+        if (count) count.textContent = "1.4k";
+      } else {
+        favBtn.classList.remove('bg-rose-50');
+        favIcon.style.fontVariationSettings = "'FILL' 0";
+        favIcon.classList.remove('text-rose-600');
+        if (count) count.textContent = "1.39k";
+      }
+    });
+  }
+</script></main></div>
+</body></html>

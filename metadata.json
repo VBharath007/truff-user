@@ -1,0 +1,6 @@
+{
+  "name": "Turf Arena",
+  "description": "Discover and book floodlit football, box cricket, badminton, and padel turf arenas with instant slot checkout, club management, and owner schedule operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

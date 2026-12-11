@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>Turf Arena</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#FAF8F5;-webkit-tap-highlight-color:transparent;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-error-container": "#93000a", "on-secondary-fixed": "#241a00", "surface-container-high": "#eae8e5", "gold-light": "#FEF3C7", "on-error": "#ffffff", "secondary-fixed-dim": "#e9c349", "gold-amber": "#F59E0B", "on-cream-slate": "#13231B", "on-surface-variant": "#404944", "on-tertiary": "#ffffff", "primary-container": "#064e3b", "cream-base": "#FAF8F5", "surface-variant": "#e4e2df", "on-primary-fixed": "#002117", "tertiary-fixed-dim": "#8bd6b6", "tertiary-container": "#004e39", "mint-dew": "#D1FAE5", "on-secondary-fixed-variant": "#574500", "secondary-container": "#fed65b", "sage-frosted": "#ECFDF5", "surface-container-low": "#f5f3f0", "secondary-fixed": "#ffe088", "outline-variant": "#bfc9c3", "on-background": "#1b1c1a", "surface-dim": "#dbdad7", "outline": "#707974", "background": "#fbf9f6", "on-surface": "#1b1c1a", "surface-tint": "#2b6954", "surface-bright": "#fbf9f6", "primary-fixed-dim": "#95d3ba", "on-secondary-container": "#745c00", "cream-surface": "#F4EFEA", "emerald-deep": "#064E3B", "on-tertiary-fixed-variant": "#00513b", "on-tertiary-fixed": "#002116", "on-tertiary-container": "#75c0a1", "primary": "#003527", "tertiary": "#003525", "error-container": "#ffdad6", "tertiary-fixed": "#a6f2d1", "inverse-surface": "#30312f", "gold-champagne": "#D4AF37", "surface": "#fbf9f6", "on-primary-container": "#80bea6", "secondary": "#735c00", "surface-container": "#efeeeb", "primary-fixed": "#b0f0d6", "inverse-primary": "#95d3ba", "surface-container-lowest": "#ffffff", "error": "#ba1a1a", "emerald-rich": "#065F46", "on-primary-fixed-variant": "#0b513d", "on-primary": "#ffffff", "surface-container-highest": "#e4e2df", "inverse-on-surface": "#f2f0ed", "on-secondary": "#ffffff", "gold-warm": "#D97706" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "gutter-mobile": "1rem", "margin": "2rem", "margin-mobile": "1rem", "gutter": "1.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-xl": "2.25rem" }, "fontFamily": { "numeric-slot": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "numeric-price": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"] }, "fontSize": { "numeric-slot": ["18px", {"lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "800"}], "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}], "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700"}], "numeric-price": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "800"}], "body-lg": ["16px", {"lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400"}], "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}], "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "700"}], "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "22px", "letterSpacing": "0.005em", "fontWeight": "400"}], "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "display-lg-mobile": ["34px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800"}] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-mint-dew selection:text-primary"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_4px_20px_rgba(6,78,59,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-deep to-emerald-rich flex items-center justify-center shadow-[inset_0_1px_1px_rgba(212,175,55,0.4)]"><span class="material-symbols-outlined text-gold-light text-[20px]">sports_soccer</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">TURF ARENA</span><button class="flex items-center gap-0.5 text-on-surface-variant hover:text-emerald-deep transition-colors pt-0.5 text-left"><span class="material-symbols-outlined text-[14px] text-gold-warm">location_on</span><span class="font-label-sm text-label-sm font-semibold tracking-wide text-on-surface">Madurai</span><span class="material-symbols-outlined text-[14px] text-on-surface-variant leading-none">expand_more</span></button></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary hover:bg-sage-frosted/60 transition-all"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-gold-amber ring-2 ring-cream-base"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Page Header & Intro Banner -->
+<div class="px-gutter-mobile pt-3 pb-4">
+<!-- Category Eyebrow -->
+<div class="flex items-center gap-1.5 mb-1.5">
+<span class="material-symbols-outlined text-emerald-deep text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-emerald-deep font-bold">Country Club &amp; Stadium Pavilion</span>
+</div>
+<!-- Title & Subtitle -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight font-extrabold mb-1">
+      Favorites &amp; Athletic Clubs
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+      Curate championship pitches, manage squads, and synchronize match schedules.
+    </p>
+<!-- Quick Metric Pill Row & CTA -->
+<div class="flex items-center gap-2 mt-3.5 overflow-x-auto pb-1 -mx-gutter-mobile px-gutter-mobile">
+<!-- Metric 1: Matches -->
+<div class="flex items-center gap-2 bg-sage-frosted px-3 py-1.5 rounded-full shadow-sm shrink-0">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-rich opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-deep"></span>
+</span>
+<span class="font-label-sm text-label-sm text-emerald-deep font-bold">2 Matches This Week</span>
+</div>
+<!-- Metric 2: Squadmates -->
+<div class="flex items-center gap-1.5 bg-surface-container-high px-3 py-1.5 rounded-full shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">groups</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">38 Squadmates</span>
+</div>
+<!-- Action Button: Create Club -->
+<button aria-label="Create Club" class="flex items-center gap-1 bg-gradient-to-r from-emerald-deep to-emerald-rich text-gold-light px-3.5 py-1.5 rounded-full shadow-md shrink-0 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px] text-gold-champagne">add_circle</span>
+<span class="font-label-sm text-label-sm font-bold text-gold-light">+ Create Club</span>
+</button>
+</div>
+</div>
+<!-- Segmented Filter Tabs & Quick Search -->
+<div class="px-gutter-mobile mt-1 mb-4 flex flex-col gap-2.5">
+<!-- Filter Tabs -->
+<div class="flex items-center bg-surface-container-low p-1 rounded-full shadow-inner gap-1">
+<button class="flex-1 py-1.5 px-3 rounded-full bg-emerald-deep text-gold-light font-label-sm text-label-sm font-bold transition-all shadow-sm text-center" id="tab-all">
+        All Saved (6)
+      </button>
+<button class="flex-1 py-1.5 px-3 rounded-full text-on-surface-variant font-label-sm text-label-sm font-medium hover:text-emerald-deep transition-all text-center" id="tab-turfs">
+        Favorite Turfs (3)
+      </button>
+<button class="flex-1 py-1.5 px-3 rounded-full text-on-surface-variant font-label-sm text-label-sm font-medium hover:text-emerald-deep transition-all text-center" id="tab-clubs">
+        My Clubs (3)
+      </button>
+</div>
+<!-- Search Input & Sort Controls -->
+<div class="flex items-center gap-2">
+<div class="flex-1 relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-cream-surface text-on-surface pl-9 pr-3 py-2 rounded-xl text-body-md font-body-md placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-emerald-deep shadow-sm" placeholder="Search venue, pitch, or club..." type="text"/>
+</div>
+<button class="flex items-center gap-1 px-3 py-2 bg-cream-surface rounded-xl text-on-surface-variant shadow-sm active:bg-surface-container-high transition-colors shrink-0">
+<span class="font-label-sm text-label-sm font-semibold text-primary">Active</span>
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<!-- SECTION 1: Verified Championship Arenas -->
+<div class="w-full mb-6">
+<div class="px-gutter-mobile flex items-center justify-between mb-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-gold-amber"></span>
+<h2 class="font-title-md text-title-md font-bold text-primary">Championship Arenas</h2>
+</div>
+<span class="font-label-sm text-label-sm text-emerald-rich font-semibold">3 Bookmarked</span>
+</div>
+<!-- Horizontal Swipeable Arenas Carousel -->
+<div class="flex gap-3 overflow-x-auto px-gutter-mobile pb-2 -mx-gutter-mobile snap-x snap-mandatory">
+<!-- Card 1: Greenfield Arena -->
+<div class="snap-start shrink-0 w-[290px] bg-surface-container-lowest rounded-2xl shadow-[0_12px_36px_-6px_rgba(19,35,27,0.08)] overflow-hidden flex flex-col justify-between">
+<div class="relative w-full h-36">
+<img class="w-full h-full object-cover" data-alt="Championship soccer arena at dusk, immaculate emerald green grass under bright stadium floodlights, architectural grandstand in background, luxurious country club aesthetic with golden ambient glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4BFrzPSOHl3GprJhPKDQGt6A_soG2zSbSZk-M1qoCuC83u92J-Ix7WwKgBNCqiMCyfON-O8llFG8FW7zbwBgetotpnJdBOx9PBTiytHAT-VAFgmJw0RK6vQR6bZ5lAQ73NFJ3RAwywi7nyRpSNAp79SPWm_7I9OhdI93wLGoMasGlfE-V5i8KDCgj7WF2_et2sD2Tojo_y_HKA2GYQfaIq8dzKC2_6_nF69eJ_lpR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-black/20"></div>
+<!-- Badges Overlay -->
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1 bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-0.5 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-gold-warm text-[14px]">sports_soccer</span>
+<span class="font-label-sm text-label-sm text-emerald-deep font-bold">Pro FIFA Turf</span>
+</div>
+<button aria-label="Favorite" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-error shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<!-- Time slot pill on image bottom -->
+<div class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-emerald-deep/90 text-gold-light px-2 py-0.5 rounded-full text-label-sm font-label-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-gold-amber">bolt</span>
+<span>6 Slots Today</span>
+</div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold leading-snug">Greenfield Arena</h3>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium mt-0.5">Main Stadium Pitch • Madurai (2.4 km)</p>
+<div class="flex items-center gap-1 mt-1 text-gold-warm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.92</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">(184 reviews)</span>
+</div>
+<!-- Sport Amenities Chips -->
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 bg-sage-frosted text-emerald-deep rounded-md font-label-sm text-label-sm font-semibold">7-a-side Soccer</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Box Cricket</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Cafe</span>
+</div>
+</div>
+<!-- Bottom Price & CTA -->
+<div class="pt-2 flex items-center justify-between border-t border-surface-container-high/60 mt-1">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Member Rate</span>
+<span class="font-numeric-slot text-numeric-slot text-emerald-deep font-extrabold leading-none">₹1,400<span class="font-label-sm text-label-sm text-on-surface-variant font-normal"> /hr</span></span>
+</div>
+<button class="bg-gradient-to-r from-emerald-deep to-emerald-rich text-gold-light px-4 py-2 rounded-xl font-label-sm text-label-sm font-bold shadow-md active:scale-95 transition-transform flex items-center gap-1">
+<span>Book Pitch</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Royal Striker Pitch -->
+<div class="snap-start shrink-0 w-[290px] bg-surface-container-lowest rounded-2xl shadow-[0_12px_36px_-6px_rgba(19,35,27,0.08)] overflow-hidden flex flex-col justify-between">
+<div class="relative w-full h-36">
+<img class="w-full h-full object-cover" data-alt="Golden sunset over a high-tier football turf pitch, sleek modern white boundary lines, warm architectural floodlight towers, deep green hybrid grass with country club ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8d0ELX9d94Go0MBdUUjUGDalNL2RuDd_FFFsgMiupBM72ppf9YWO__LIbNUZZnfowtjirECYvFj17F3EdFxlFI4cOBnnGgB1y1PC9IqWpv_1NzauBvNryxdljh7Mhd8X0QcsDVSEGEdrDgZp8xRleHXnLMc8mxfhTlTt_KEvxEG--laczC2-Ws3zAni4WcxOqB1MEAzDMG_KK9XYIKdHwdlKz88rh7ME9WdjFM7A3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-black/20"></div>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1 bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-0.5 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-gold-warm text-[14px]">wb_sunny</span>
+<span class="font-label-sm text-label-sm text-emerald-deep font-bold">All-Weather Turf</span>
+</div>
+<button aria-label="Favorite" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-error shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-emerald-deep/90 text-gold-light px-2 py-0.5 rounded-full text-label-sm font-label-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-secondary-fixed">light_mode</span>
+<span>Floodlights On</span>
+</div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold leading-snug">Royal Striker Pitch</h3>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium mt-0.5">East Gate Pavilion • Madurai (3.8 km)</p>
+<div class="flex items-center gap-1 mt-1 text-gold-warm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.88</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">(210 reviews)</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 bg-sage-frosted text-emerald-deep rounded-md font-label-sm text-label-sm font-semibold">5-a-side Soccer</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Cricket Net</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Lounge</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t border-surface-container-high/60 mt-1">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Member Rate</span>
+<span class="font-numeric-slot text-numeric-slot text-emerald-deep font-extrabold leading-none">₹1,250<span class="font-label-sm text-label-sm text-on-surface-variant font-normal"> /hr</span></span>
+</div>
+<button class="bg-gradient-to-r from-emerald-deep to-emerald-rich text-gold-light px-4 py-2 rounded-xl font-label-sm text-label-sm font-bold shadow-md active:scale-95 transition-transform flex items-center gap-1">
+<span>Book Pitch</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Arena 7 Sports Hub -->
+<div class="snap-start shrink-0 w-[290px] bg-surface-container-lowest rounded-2xl shadow-[0_12px_36px_-6px_rgba(19,35,27,0.08)] overflow-hidden flex flex-col justify-between">
+<div class="relative w-full h-36">
+<img class="w-full h-full object-cover" data-alt="Ultra-luxe outdoor sports arena with blue padel court and emerald turf pitch side by side, manicured hedges, champagne warm brass lanterns, elegant clubhouse terrace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBZ2NlswkGaABlUPmMzv6X9L91_0oAqtZFfpE3DpiHnrEYKbK0In5LiucQIOyMmWAnExWRRRLKEiridAe_zhlPJzgOu0C-y4WXRKloKIiZ1DjfubhZE1BCunkAPw9shQmbeLeRBvmbh-mgNw4oMnRdLigMy_zxVpbUQfxPavNhfn32cKvz3VDkOo1S_FKRLi51-l_OWN8fdKureBttsnwgQRi8A2Q-zMIagxx9oGAD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-black/20"></div>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1 bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-0.5 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-gold-warm text-[14px]">layers</span>
+<span class="font-label-sm text-label-sm text-emerald-deep font-bold">Multi-Sport Dual</span>
+</div>
+<button aria-label="Favorite" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-error shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2.5 flex items-center gap-1 bg-emerald-deep/90 text-gold-light px-2 py-0.5 rounded-full text-label-sm font-label-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-mint-dew">military_tech</span>
+<span>Tournament Grade</span>
+</div>
+</div>
+<div class="p-3.5 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold leading-snug">Arena 7 Sports Hub</h3>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium mt-0.5">Avaniapuram Bypass • Madurai (5.1 km)</p>
+<div class="flex items-center gap-1 mt-1 text-gold-warm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.95</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">(320 reviews)</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="px-2 py-0.5 bg-sage-frosted text-emerald-deep rounded-md font-label-sm text-label-sm font-semibold">Padel Court</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Lawn Tennis</span>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-md font-label-sm text-label-sm">Pro-Shop</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between border-t border-surface-container-high/60 mt-1">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Member Rate</span>
+<span class="font-numeric-slot text-numeric-slot text-emerald-deep font-extrabold leading-none">₹1,600<span class="font-label-sm text-label-sm text-on-surface-variant font-normal"> /hr</span></span>
+</div>
+<button class="bg-gradient-to-r from-emerald-deep to-emerald-rich text-gold-light px-4 py-2 rounded-xl font-label-sm text-label-sm font-bold shadow-md active:scale-95 transition-transform flex items-center gap-1">
+<span>Book Pitch</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: My Athletic Clubs & Squads -->
+<div class="px-gutter-mobile mb-6">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-rich"></span>
+<h2 class="font-title-md text-title-md font-bold text-primary">My Clubs &amp; Squads</h2>
+</div>
+<!-- Quick Invite Link CTA -->
+<button class="flex items-center gap-1 text-emerald-deep bg-sage-frosted px-2.5 py-1 rounded-full active:bg-mint-dew transition-colors">
+<span class="material-symbols-outlined text-[14px] text-emerald-deep">share</span>
+<span class="font-label-sm text-label-sm font-bold">Quick Invite</span>
+</button>
+</div>
+<!-- Squad Cards Vertical Stack -->
+<div class="flex flex-col gap-3">
+<!-- Squad Card 1: Whitefield Strikers -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0_8px_24px_-4px_rgba(19,35,27,0.06)] flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<!-- Club Avatar Crest -->
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-deep to-emerald-rich flex items-center justify-center text-gold-light font-headline-sm text-headline-sm font-black shadow-md">
+              WS
+            </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Whitefield Strikers</h3>
+<span class="material-symbols-outlined text-[16px] text-gold-amber" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-sm text-label-sm font-bold tracking-wider text-emerald-deep uppercase">CAPTAIN • PREMIER DIVISION</span>
+</div>
+</div>
+<!-- Status pill -->
+<span class="bg-sage-frosted text-emerald-deep font-label-sm text-label-sm font-bold px-2.5 py-0.5 rounded-full">Active</span>
+</div>
+<!-- Next Fixture Row -->
+<div class="bg-cream-surface/70 p-2.5 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gold-warm text-[18px]">event</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Sat, 7:00 PM • Greenfield Arena</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pitch A • 7v7 Tournament Prep</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span>
+</div>
+<!-- Members Avatar Stack & Action Controls -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<!-- Avatar overlapping bubbles -->
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full bg-emerald-rich text-gold-light text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">AK</div>
+<div class="w-7 h-7 rounded-full bg-primary text-mint-dew text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">MC</div>
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">+12</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">14 Members</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-xl bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold active:bg-surface-container-high transition-colors">
+              Clubhouse
+            </button>
+<button class="px-3.5 py-1.5 rounded-xl bg-emerald-deep text-gold-light font-label-sm text-label-sm font-bold active:scale-95 transition-transform shadow-sm">
+              Roster
+            </button>
+</div>
+</div>
+</div>
+<!-- Squad Card 2: Madurai Strikers -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0_8px_24px_-4px_rgba(19,35,27,0.06)] flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-on-cream-slate flex items-center justify-center text-gold-champagne font-headline-sm text-headline-sm font-black shadow-md">
+              MS
+            </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Madurai Strikers</h3>
+</div>
+<span class="font-label-sm text-label-sm font-bold tracking-wider text-emerald-rich uppercase">VICE-CAPTAIN • TURF LEAGUE</span>
+</div>
+</div>
+<span class="bg-sage-frosted text-emerald-deep font-label-sm text-label-sm font-bold px-2.5 py-0.5 rounded-full">Active</span>
+</div>
+<div class="bg-cream-surface/70 p-2.5 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gold-amber text-[18px]">sports_cricket</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Sun, 6:30 AM • Royal Striker Pitch</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Box Cricket Practice Series</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full bg-emerald-deep text-gold-light text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">VK</div>
+<div class="w-7 h-7 rounded-full bg-primary-container text-white text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">AL</div>
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">+10</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">12 Members</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-xl bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold active:bg-surface-container-high transition-colors">
+              Clubhouse
+            </button>
+<button class="px-3.5 py-1.5 rounded-xl bg-emerald-deep text-gold-light font-label-sm text-label-sm font-bold active:scale-95 transition-transform shadow-sm">
+              Roster
+            </button>
+</div>
+</div>
+</div>
+<!-- Squad Card 3: Korangamala Titans -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0_8px_24px_-4px_rgba(19,35,27,0.06)] flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-tertiary-container to-emerald-deep flex items-center justify-center text-mint-dew font-headline-sm text-headline-sm font-black shadow-md">
+              KT
+            </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold">Korangamala Titans</h3>
+</div>
+<span class="font-label-sm text-label-sm font-bold tracking-wider text-on-surface-variant uppercase">MEMBER • PADEL &amp; TENNIS</span>
+</div>
+</div>
+<span class="bg-gold-light text-gold-warm font-label-sm text-label-sm font-bold px-2.5 py-0.5 rounded-full">Friendly Cup</span>
+</div>
+<div class="bg-cream-surface/70 p-2.5 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-rich text-[18px]">sports_tennis</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Wed, 8:00 PM • Arena 7 Hub</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Court 1 • Padel Doubles Scrimmage</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full bg-primary text-gold-light text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">PR</div>
+<div class="w-7 h-7 rounded-full bg-emerald-rich text-white text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">JS</div>
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm font-bold flex items-center justify-center ring-2 ring-cream-base">+10</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">12 Members</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-xl bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold active:bg-surface-container-high transition-colors">
+              Clubhouse
+            </button>
+<button class="px-3.5 py-1.5 rounded-xl bg-emerald-deep text-gold-light font-label-sm text-label-sm font-bold active:scale-95 transition-transform shadow-sm">
+              Roster
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Upcoming Saved Fixtures & Club Sessions -->
+<div class="px-gutter-mobile mb-4">
+<div class="flex items-center justify-between mb-2">
+<div>
+<h2 class="font-title-md text-title-md font-bold text-primary">Saved Match Fixtures</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-medium">Tournament &amp; Squad Activity</p>
+</div>
+<!-- Sync Status Indicator -->
+<div class="flex items-center gap-1.5 bg-mint-dew px-2.5 py-1 rounded-full text-emerald-deep">
+<span class="material-symbols-outlined text-[13px] text-emerald-deep">sync</span>
+<span class="font-label-sm text-label-sm font-bold">Calendar Synced</span>
+</div>
+</div>
+<!-- Fixture Card 1 -->
+<div class="bg-surface-container-lowest p-3.5 rounded-2xl shadow-sm mb-3 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-emerald-deep text-gold-light flex items-center justify-center font-label-sm font-bold">26</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-primary">Saturday, Oct 26</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">07:00 PM – 09:00 PM</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-secondary-fixed/50 text-on-secondary-fixed font-label-sm text-label-sm font-bold">7v7 Football</span>
+</div>
+<!-- Match Details -->
+<div class="bg-surface-container-low p-2.5 rounded-xl flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary font-bold">Whitefield Strikers vs Blue Vipers</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Greenfield Arena (Pitch A)</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-emerald-deep font-bold">Confirmed</span>
+</div>
+</div>
+<!-- Attendance progress bar and CTA -->
+<div class="flex items-center justify-between pt-0.5">
+<div class="flex flex-col w-1/2">
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface-variant font-medium">Attendance</span>
+<span class="font-bold text-emerald-deep">12 / 14 In</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-emerald-deep h-full rounded-full" style="width: 86%;"></div>
+</div>
+</div>
+<button class="bg-emerald-deep text-gold-light px-3.5 py-1.5 rounded-xl font-label-sm text-label-sm font-bold shadow-sm active:scale-95 transition-transform flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-mint-dew">check_circle</span>
+<span>RSVP Confirmed</span>
+</button>
+</div>
+</div>
+<!-- Fixture Card 2 -->
+<div class="bg-surface-container-lowest p-3.5 rounded-2xl shadow-sm flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center font-label-sm font-bold">27</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-primary">Sunday, Oct 27</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06:30 AM – 08:30 AM</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-md bg-sage-frosted text-emerald-deep font-label-sm text-label-sm font-bold">Box Cricket</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-xl flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary font-bold">Madurai Strikers (Intra-Club Cup)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Royal Striker Pitch (Net 2)</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-gold-warm font-bold">Pending 3</span>
+</div>
+</div>
+<!-- Attendance progress bar and CTA -->
+<div class="flex items-center justify-between pt-0.5">
+<div class="flex flex-col w-1/2">
+<div class="flex items-center justify-between text-label-sm font-label-sm mb-1">
+<span class="text-on-surface-variant font-medium">Attendance</span>
+<span class="font-bold text-emerald-deep">9 / 12 In</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-emerald-rich h-full rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<button class="bg-surface-container text-on-surface px-3.5 py-1.5 rounded-xl font-label-sm text-label-sm font-bold hover:bg-surface-container-high active:scale-95 transition-transform flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">how_to_reg</span>
+<span>Confirm RSVP</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive segment switcher for rapid feedback
+  const tabAll = document.getElementById('tab-all');
+  const tabTurfs = document.getElementById('tab-turfs');
+  const tabClubs = document.getElementById('tab-clubs');
+
+  const tabs = [tabAll, tabTurfs, tabClubs];
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.className = 'flex-1 py-1.5 px-3 rounded-full text-on-surface-variant font-label-sm text-label-sm font-medium hover:text-emerald-deep transition-all text-center';
+      });
+      tab.className = 'flex-1 py-1.5 px-3 rounded-full bg-emerald-deep text-gold-light font-label-sm text-label-sm font-bold transition-all shadow-sm text-center';
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-2xl shadow-[0_-4px_24px_rgba(19,35,27,0.06)]" data-active-classes="text-emerald-deep font-bold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex-1 flex flex-col items-center justify-center h-14 min-w-[44px] gap-0.5 text-on-surface-variant hover:text-emerald-deep transition-colors group" data-path="explore" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-90">explore</span><span class="font-label-sm text-label-sm tracking-tight">Explore</span></a><a class="flex-1 flex flex-col items-center justify-center h-14 min-w-[44px] gap-0.5 text-on-surface-variant hover:text-emerald-deep transition-colors group" data-path="arenas" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-90">stadium</span><span class="font-label-sm text-label-sm tracking-tight">Arenas</span></a><a class="flex-1 flex flex-col items-center justify-center h-14 min-w-[44px] gap-0.5 text-on-surface-variant hover:text-emerald-deep transition-colors group" data-path="bookings" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-90">confirmation_number</span><span class="font-label-sm text-label-sm tracking-tight">Bookings</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center h-14 min-w-[44px] gap-0.5 transition-colors group text-emerald-deep font-bold" data-path="clubs" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-90">groups</span><span class="font-label-sm text-label-sm tracking-tight">Clubs</span></a><a class="flex-1 flex flex-col items-center justify-center h-14 min-w-[44px] gap-0.5 text-on-surface-variant hover:text-emerald-deep transition-colors group" data-path="owner" href="#"><span class="material-symbols-outlined text-[22px] transition-transform group-active:scale-90">storefront</span><span class="font-label-sm text-label-sm tracking-tight">Owner</span></a></div></nav></body></html>
