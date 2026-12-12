@@ -219,7 +219,7 @@ async function getDbFilePath(): Promise<string> {
 async function readDb(): Promise<TurfDatabaseState> {
   const targetPath = await getDbFilePath();
   try {
-    const content = await fs.readFile(targetPath, 'utf-8');
+    const content = await fs.readFile(/*turbopackIgnore: true*/ targetPath, 'utf-8');
     return JSON.parse(content) as TurfDatabaseState;
   } catch {
     return { turfs: [], leaves: [], blockedSlots: [], bookings: [] };
@@ -228,8 +228,8 @@ async function readDb(): Promise<TurfDatabaseState> {
 
 async function writeDb(state: TurfDatabaseState): Promise<void> {
   const targetPath = await getDbFilePath();
-  await fs.mkdir(path.dirname(targetPath), { recursive: true });
-  await fs.writeFile(targetPath, JSON.stringify(state, null, 2), 'utf-8');
+  await fs.mkdir(/*turbopackIgnore: true*/ path.dirname(targetPath), { recursive: true });
+  await fs.writeFile(/*turbopackIgnore: true*/ targetPath, JSON.stringify(state, null, 2), 'utf-8');
 }
 
 export async function GET() {

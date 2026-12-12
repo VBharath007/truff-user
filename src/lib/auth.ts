@@ -118,7 +118,7 @@ async function getUsersDbPath(): Promise<string> {
 export async function readUsersDb(): Promise<{ users: StoredUser[] }> {
   const filePath = await getUsersDbPath();
   try {
-    const raw = await fs.readFile(filePath, 'utf-8');
+    const raw = await fs.readFile(/*turbopackIgnore: true*/ filePath, 'utf-8');
     const parsed = JSON.parse(raw);
     return { users: Array.isArray(parsed?.users) ? parsed.users : [] };
   } catch {
@@ -128,8 +128,8 @@ export async function readUsersDb(): Promise<{ users: StoredUser[] }> {
 
 export async function writeUsersDb(db: { users: StoredUser[] }): Promise<void> {
   const filePath = await getUsersDbPath();
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, JSON.stringify(db, null, 2), 'utf-8');
+  await fs.mkdir(/*turbopackIgnore: true*/ path.dirname(filePath), { recursive: true });
+  await fs.writeFile(/*turbopackIgnore: true*/ filePath, JSON.stringify(db, null, 2), 'utf-8');
 }
 
 export async function getSessionUser(): Promise<StoredUser | null> {

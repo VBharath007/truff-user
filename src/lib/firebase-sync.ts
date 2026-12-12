@@ -21,7 +21,7 @@ async function readServiceAccount(): Promise<ServiceAccount | null> {
 
   for (const p of candidates) {
     try {
-      const raw = await fs.readFile(p, 'utf-8');
+      const raw = await fs.readFile(/*turbopackIgnore: true*/ p, 'utf-8');
       const parsed = JSON.parse(raw);
       if (parsed?.project_id && parsed?.private_key && parsed?.client_email) {
         return parsed as ServiceAccount;
