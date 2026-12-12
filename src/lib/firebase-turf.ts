@@ -25,7 +25,37 @@ import type {
   SyncLeaveRecord,
 } from '@/context/TurfArenaContext';
 
+export const RAILWAY_TURF_SYNC_URL =
+  process.env.NEXT_PUBLIC_TURF_SYNC_URL ||
+  'https://truff-backend-production.up.railway.app/api/v1/turf-sync';
+
 export const firestoreDb: Firestore = getFirestore(firebaseApp);
+
+export async function fetchRailwaySyncState(): Promise<{
+  turfs: any[];
+  bookings: SyncBookingRecord[];
+  blockedSlots: SyncBlockedSlot[];
+  leaves: SyncLeaveRecord[];
+} | null> {
+  try {
+    const res = await fetch(RAILWAY_TURF_SYNC_URL, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    const raw = json?.data || json;
+    if (raw && Array.isArray(raw.turfs)) {
+      return {
+        turfs: raw.turfs,
+        bookings: Array.isArray(raw.bookings) ? raw.bookings : [],
+        blockedSlots: Array.isArray(raw.blockedSlots) ? raw.blockedSlots : [],
+        leaves: Array.isArray(raw.leaves) ? raw.leaves : [],
+      };
+    }
+  } catch {}
+  return null;
+}
 
 function parseSyncTurfDoc(raw: Record<string, any>, docId: string): Record<string, any> {
   if (typeof raw.payloadJson === 'string' && raw.payloadJson.trim().startsWith('{')) {
@@ -196,6 +226,40 @@ export async function createBookingInFirestore(params: {
     }
   }
 
+  const bookingPayload = {
+    turfId,
+    dateStr,
+    startHour,
+    durationHours,
+    membersCount,
+    customerName,
+    customerPhone,
+    customerTeam,
+    notes,
+    totalPriceRupees,
+  };
+
+  try {
+    const apiRes = await fetch(RAILWAY_TURF_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'CREATE_BOOKING', payload: bookingPayload }),
+    });
+    if (apiRes.ok) {
+      const apiJson = await apiRes.json();
+      if (apiJson?.success && apiJson?.booking?.id) {
+        mirrorLocalWebApi('/api/turf-sync', {
+          action: 'CREATE_BOOKING',
+          payload: bookingPayload,
+        });
+        return { ok: true, bookingId: String(apiJson.booking.id) };
+      }
+      if (apiJson?.error) {
+        return { ok: false, error: String(apiJson.error) };
+      }
+    }
+  } catch {}
+
   const bookingId = id.startsWith('BK-') ? id : `BK-${Math.floor(1000 + Math.random() * 9000)}`;
   const docPayload = {
     id: bookingId,
@@ -221,23 +285,29 @@ export async function createBookingInFirestore(params: {
   await setDoc(doc(firestoreDb, 'bookings', bookingId), docPayload, { merge: true });
   mirrorLocalWebApi('/api/turf-sync', {
     action: 'CREATE_BOOKING',
-    payload: {
-      turfId,
-      dateStr,
-      startHour,
-      durationHours,
-      membersCount,
-      customerName,
-      customerPhone,
-      customerTeam,
-      notes,
-      totalPriceRupees,
-    },
+    payload: bookingPayload,
   });
   return { ok: true, bookingId };
 }
 
 export async function cancelBookingInFirestore(bookingId: string): Promise<void> {
+  try {
+    const apiRes = await fetch(RAILWAY_TURF_SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'UPDATE_BOOKING_STATUS',
+        payload: { bookingId, status: 'Cancelled' },
+      }),
+    });
+    if (apiRes.ok) {
+      mirrorLocalWebApi('/api/turf-sync', {
+        action: 'UPDATE_BOOKING_STATUS',
+        payload: { bookingId, status: 'Cancelled' },
+      });
+      return;
+    }
+  } catch {}
   try {
     await setDoc(
       doc(firestoreDb, 'bookings', bookingId),

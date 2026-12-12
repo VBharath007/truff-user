@@ -22,6 +22,7 @@ import {
 import {
   cancelBookingInFirestore,
   createBookingInFirestore,
+  fetchRailwaySyncState,
   firebaseCustomerLogin,
   firebaseCustomerLogout,
   firebaseCustomerSignup,
@@ -400,8 +401,16 @@ export function TurfArenaProvider({ children }: { children: React.ReactNode }) {
     return () => unsubAuth();
   }, []);
 
-  // Live real-time Firestore subscription + local /api/turf-sync fallback
+  // Live Railway API + real-time Firestore subscription + local /api/turf-sync fallback
   const fetchSyncDb = useCallback(async () => {
+    const railwayDb = await fetchRailwaySyncState();
+    if (railwayDb && railwayDb.turfs.length > 0) {
+      setSyncTurfsRaw(railwayDb.turfs);
+      setSyncBookings(railwayDb.bookings);
+      setSyncBlockedSlots(railwayDb.blockedSlots);
+      setSyncLeaves(railwayDb.leaves);
+      return;
+    }
     try {
       const res = await fetch('/api/turf-sync', { cache: 'no-store' });
       if (!res.ok) return;
