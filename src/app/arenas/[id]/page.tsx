@@ -1,39 +1,18 @@
-'use client';
+import { ArenaDetailsClient } from './ArenaDetailsClient';
 
-import React, { useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { useTurfArena } from '@/context/TurfArenaContext';
-import { ArenaDetailsView } from '@/views/ArenaDetailsView';
+export function generateStaticParams() {
+  return [
+    { id: 'greenfield-arena' },
+    { id: 'arena-7-hub' },
+    { id: 'royal-striker-pitch' },
+    { id: 'skyline-sports-hub' },
+    { id: 'turf-1795873537083' },
+    { id: 'turf-1' },
+    { id: 'turf-2' },
+    { id: 'turf-3' },
+  ];
+}
 
 export default function ArenaDetailsPage() {
-  const params = useParams<{ id: string }>();
-  const router = useRouter();
-  const {
-    turfs,
-    setSelectedTurfId,
-    favoriteIds,
-    toggleFavorite,
-    openSlotBooking,
-    showToast,
-  } = useTurfArena();
-
-  const routeId = typeof params?.id === 'string' ? params.id : '';
-  const activeTurf = turfs.find((t) => t.id === routeId) || turfs[0];
-
-  useEffect(() => {
-    if (activeTurf?.id) {
-      setSelectedTurfId(activeTurf.id);
-    }
-  }, [activeTurf?.id, setSelectedTurfId]);
-
-  return (
-    <ArenaDetailsView
-      turf={activeTurf}
-      isFavorite={favoriteIds.includes(activeTurf.id)}
-      onToggleFavorite={toggleFavorite}
-      onBackToExplore={() => router.push('/')}
-      onProceedToSlots={(slotLabel) => openSlotBooking(activeTurf.id, slotLabel)}
-      onShowToast={showToast}
-    />
-  );
+  return <ArenaDetailsClient />;
 }

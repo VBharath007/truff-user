@@ -1,7 +1,10 @@
 import type { NextConfig } from 'next';
 
+const isStaticExport = process.env.NEXT_OUTPUT_EXPORT === '1';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  output: isStaticExport ? 'export' : undefined,
   turbopack: {
     root: process.cwd(),
   },
