@@ -57,12 +57,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   } = useTurfArena();
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#141e18] relative overflow-x-hidden selection:bg-[#FEF3C7] selection:text-[#064E3B]">
+    <div className="min-h-screen bg-[#FFFCF6] text-[#283B32] relative overflow-x-hidden selection:bg-[#FFF2C9] selection:text-[#283B32]">
       {/* Ambient Background Blurs */}
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute -top-32 -left-32 w-[32rem] h-[32rem] rounded-full bg-[#064E3B]/10 blur-3xl" />
-        <div className="absolute top-1/4 -right-16 w-[34rem] h-[34rem] rounded-full bg-[#D97706]/10 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] rounded-full bg-amber-100/50 blur-3xl" />
+        <div className="absolute -top-32 -left-32 w-[32rem] h-[32rem] rounded-full bg-[#BFE5CC]/35 blur-3xl" />
+        <div className="absolute top-1/4 -right-16 w-[34rem] h-[34rem] rounded-full bg-[#FFF2C9]/45 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] rounded-full bg-[#EAF1E9]/60 blur-3xl" />
       </div>
 
       {/* Desktop Left Sidebar */}
@@ -112,6 +112,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1 w-full pt-20 lg:pt-24 pb-24 lg:pb-10 px-4 sm:px-8 max-w-[1440px] mx-auto">
           {children}
         </main>
+
+        {/* Pale Herb Footer */}
+        <footer className="mt-auto border-t border-[#E9E9DF] bg-[#EAF1E9] px-4 sm:px-8 py-5 pb-24 lg:pb-5 text-[#283B32]">
+          <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px]">
+            <span className="font-bold text-[#283B32]">
+              Turf Arena · Instant Pitch Booking
+            </span>
+            <span className="text-[#56685F]">
+              Verified Floodlit Arenas · Madurai &amp; Bengaluru
+            </span>
+          </div>
+        </footer>
       </div>
 
       {/* Mobile Bottom Navigation */}

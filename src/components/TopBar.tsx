@@ -65,7 +65,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   const [notifOpen, setNotifOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 lg:left-72 right-0 h-16 lg:h-20 z-40 bg-white/85 backdrop-blur-2xl shadow-[0_1px_12px_rgba(6,78,59,0.04)] border-b border-amber-900/10">
+    <header className="fixed top-0 left-0 lg:left-72 right-0 h-16 lg:h-20 z-40 bg-[#FFFFFF] shadow-[0_1px_12px_rgba(40,59,50,0.04)] border-b border-[#E9E9DF]">
       {/* Desktop Top Bar */}
       <div className="hidden lg:flex w-full h-full px-8 items-center justify-between gap-4">
         <div className="flex items-center gap-4 flex-1 max-w-2xl">
@@ -137,9 +137,9 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="flex items-center gap-4 shrink-0">
           <Link
             href={`/slot-booking?turf=${selectedTurfId}`}
-            className="btn-shimmer inline-flex items-center gap-1.5 px-4 py-2.5 bg-gradient-to-r from-[#064E3B] to-[#065F46] text-white text-[14px] rounded-xl shadow-lg shadow-emerald-900/25 hover:scale-[1.03] active:scale-95 transition-all duration-200 font-bold border border-emerald-400/30 whitespace-nowrap shrink-0"
+            className="btn-shimmer inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#355A48] hover:bg-[#294738] text-white text-[14px] rounded-xl shadow-md hover:scale-[1.02] active:scale-95 transition-all duration-200 font-bold border border-[#355A48] whitespace-nowrap shrink-0"
           >
-            <span className="material-symbols-outlined text-[18px] text-amber-300">
+            <span className="material-symbols-outlined text-[18px] text-[#FFF2C9]">
               sports_score
             </span>
             <span>Book a Turf</span>
@@ -217,7 +217,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="px-3.5 py-2 rounded-xl bg-[#F4EFEA] hover:bg-[#e8e1d8] text-[#064E3B] text-[13px] font-bold border border-amber-900/15 transition-all whitespace-nowrap"
+              className="px-3.5 py-2 rounded-xl bg-[#BFE5CC] hover:bg-[#a9dbb9] text-[#283B32] text-[13px] font-bold border border-[#E9E9DF] transition-all whitespace-nowrap"
             >
               Sign In
             </button>

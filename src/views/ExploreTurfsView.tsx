@@ -124,38 +124,32 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
 
   return (
     <div className="flex flex-col w-full gap-6 lg:gap-8 fade-in-up">
-      {/* Dynamic Spotlight Hero Banner */}
-      <section className="relative w-full rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-r from-[#022c22] via-[#064E3B] to-[#065F46] text-white border border-amber-500/20 group">
+      {/* Dynamic Spotlight Hero & Offer Section */}
+      <section className="relative w-full rounded-3xl overflow-hidden shadow-lg bg-[#FFF2C9] text-[#283B32] border border-[#E9E9DF] group">
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <div
-            className="w-full h-full bg-cover bg-center mix-blend-luminosity opacity-25 transform scale-105 transition-transform duration-1000 ease-out group-hover:scale-110"
+            className="w-full h-full bg-cover bg-center opacity-15 transform scale-105 transition-transform duration-1000 ease-out group-hover:scale-110"
             style={{ backgroundImage: `url('${HERO_BACKDROP_URL}')` }}
           />
-          <div className="absolute inset-0 bg-gradient-to-tr from-[#022c22]/90 via-[#064e3b]/75 to-amber-950/40 backdrop-blur-[2px]" />
-          <div className="absolute -top-20 right-1/4 w-96 h-96 bg-amber-400/20 rounded-full blur-3xl animate-hero-glow" />
-          <div
-            className="absolute -bottom-20 left-10 w-96 h-96 bg-emerald-400/25 rounded-full blur-3xl animate-hero-glow"
-            style={{ animationDelay: '-4s' }}
-          />
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#FFF2C9]/95 via-[#FFF2C9]/85 to-[#EAF1E9]/70" />
         </div>
 
         <div className="relative z-10 p-6 md:p-10 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-6">
           <div className="flex flex-col max-w-2xl gap-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40 shadow-sm w-fit backdrop-blur-md">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F18C79] text-white shadow-sm w-fit">
+              <span className="relative flex h-2 w-2">
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
               </span>
-              <span className="text-[11px] uppercase tracking-widest font-extrabold text-amber-300">
-                Grand Arena Pass • Instant Pitch Confirmation
+              <span className="text-[11px] uppercase tracking-widest font-extrabold">
+                15% Morning Offer • Instant Pitch Confirmation
               </span>
             </div>
 
             <div className="flex flex-col gap-1">
-              <h1 className="text-[34px] md:text-[48px] leading-[42px] md:leading-[56px] tracking-[-0.03em] text-white font-extrabold drop-shadow-md">
+              <h1 className="text-[34px] md:text-[48px] leading-[42px] md:leading-[56px] tracking-[-0.03em] text-[#283B32] font-extrabold">
                 Ready to play?
               </h1>
-              <p className="text-[15px] md:text-[16px] text-amber-100/90 leading-relaxed max-w-xl">
+              <p className="text-[15px] md:text-[16px] text-[#56685F] leading-relaxed max-w-xl">
                 Discover and book the finest floodlit arenas across Madurai &amp; Bengaluru in 60
                 seconds.
               </p>
@@ -168,7 +162,7 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
                   e.preventDefault();
                   document.getElementById('turfs-directory')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-[#022c22] text-[14px] font-extrabold shadow-lg shadow-amber-500/25 hover:from-amber-300 hover:to-amber-400 hover:scale-[1.03] active:scale-95 transition-all duration-200 border border-amber-300/60 group/btn whitespace-nowrap"
+                className="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#355A48] hover:bg-[#294738] text-white text-[14px] font-extrabold shadow-md hover:scale-[1.02] active:scale-95 transition-all duration-200 border border-[#355A48] group/btn whitespace-nowrap"
               >
                 <span>Explore Nearby Arenas</span>
                 <span className="material-symbols-outlined text-[20px] transition-transform duration-200 group-hover/btn:translate-x-1">
@@ -181,9 +175,9 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
                   onShowToast('GPS locked: Koodal Nagar & Koramangala within 4.5 km', 'my_location');
                   setViewMode('map');
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 backdrop-blur-xl text-white text-[14px] font-semibold border border-white/20 hover:bg-white/20 hover:border-amber-300/40 active:scale-95 transition-all duration-200 shadow-sm whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#BFE5CC] hover:bg-[#a9dbb9] text-[#283B32] text-[14px] font-bold border border-[#E9E9DF] active:scale-95 transition-all duration-200 shadow-sm whitespace-nowrap"
               >
-                <span className="material-symbols-outlined text-amber-300 text-[20px]">
+                <span className="material-symbols-outlined text-[#355A48] text-[20px]">
                   near_me
                 </span>
                 <span>Detect Current Location</span>
@@ -193,32 +187,32 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
 
           {/* Performance Metric Strip */}
           <div className="grid grid-cols-3 gap-3 md:gap-4 w-full xl:w-auto">
-            <div className="flex flex-col items-center justify-center p-4 md:p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-inner text-center hover:-translate-y-1 hover:border-amber-400/50 transition-all duration-200">
-              <div className="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-2">
+            <div className="flex flex-col items-center justify-center p-4 md:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E9E9DF] shadow-sm text-center hover:-translate-y-1 transition-all duration-200">
+              <div className="w-9 h-9 rounded-xl bg-[#EAF1E9] border border-[#E9E9DF] flex items-center justify-center text-[#355A48] mb-2">
                 <span className="material-symbols-outlined text-[20px]">stadium</span>
               </div>
-              <span className="text-[22px] md:text-[24px] text-white font-extrabold tabular-nums tracking-tight">
+              <span className="text-[22px] md:text-[24px] text-[#283B32] font-extrabold tabular-nums tracking-tight">
                 48+
               </span>
-              <span className="text-[11px] text-amber-200/80 font-bold uppercase tracking-wider">
+              <span className="text-[11px] text-[#78877C] font-bold uppercase tracking-wider">
                 Turf Arenas
               </span>
             </div>
 
-            <div className="flex flex-col items-center justify-center p-4 md:p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-inner text-center hover:-translate-y-1 hover:border-emerald-400/50 transition-all duration-200">
-              <div className="w-9 h-9 rounded-xl bg-emerald-400/20 border border-emerald-400/30 flex items-center justify-center text-emerald-200 mb-2">
+            <div className="flex flex-col items-center justify-center p-4 md:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E9E9DF] shadow-sm text-center hover:-translate-y-1 transition-all duration-200">
+              <div className="w-9 h-9 rounded-xl bg-[#BFE5CC] border border-[#E9E9DF] flex items-center justify-center text-[#283B32] mb-2">
                 <span className="material-symbols-outlined text-[20px]">sports_soccer</span>
               </div>
-              <span className="text-[22px] md:text-[24px] text-white font-extrabold tabular-nums tracking-tight">
+              <span className="text-[22px] md:text-[24px] text-[#283B32] font-extrabold tabular-nums tracking-tight">
                 14.2k
               </span>
-              <span className="text-[11px] text-amber-200/80 font-bold uppercase tracking-wider">
+              <span className="text-[11px] text-[#78877C] font-bold uppercase tracking-wider">
                 Matches Hosted
               </span>
             </div>
 
-            <div className="flex flex-col items-center justify-center p-4 md:p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-inner text-center hover:-translate-y-1 hover:border-amber-400/50 transition-all duration-200">
-              <div className="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-2">
+            <div className="flex flex-col items-center justify-center p-4 md:p-5 rounded-2xl bg-[#FFFFFF] border border-[#E9E9DF] shadow-sm text-center hover:-translate-y-1 transition-all duration-200">
+              <div className="w-9 h-9 rounded-xl bg-[#FFF2C9] border border-[#E9E9DF] flex items-center justify-center text-[#283B32] mb-2">
                 <span
                   className="material-symbols-outlined text-[20px]"
                   style={{ fontVariationSettings: "'FILL' 1" }}
@@ -226,10 +220,10 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
                   star
                 </span>
               </div>
-              <span className="text-[22px] md:text-[24px] text-amber-200 font-extrabold tabular-nums tracking-tight">
+              <span className="text-[22px] md:text-[24px] text-[#355A48] font-extrabold tabular-nums tracking-tight">
                 4.92
               </span>
-              <span className="text-[11px] text-amber-200/80 font-bold uppercase tracking-wider">
+              <span className="text-[11px] text-[#78877C] font-bold uppercase tracking-wider">
                 Player Rating
               </span>
             </div>
@@ -544,11 +538,7 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
               return (
                 <article
                   key={turf.id}
-                  className={`group relative rounded-3xl bg-white/90 backdrop-blur-2xl shadow-[0_12px_36px_-6px_rgba(6,78,59,0.08)] hover:shadow-[0_24px_50px_-8px_rgba(6,78,59,0.20)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden border ${
-                    isHighlighted
-                      ? 'border-amber-400/40 hover:border-amber-400'
-                      : 'border-amber-900/10 hover:border-emerald-500/40'
-                  }`}
+                  className="group relative rounded-3xl bg-[#FFFFFF] shadow-[0_8px_28px_-6px_rgba(40,59,50,0.07)] hover:shadow-[0_18px_40px_-8px_rgba(53,90,72,0.16)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden border border-[#E9E9DF] hover:border-[#355A48]/40"
                 >
                   {/* Media Area */}
                   <div
@@ -561,15 +551,15 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
                       fallbackTitle={turf.name}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#022c22]/85 via-[#022c22]/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#283B32]/80 via-[#283B32]/15 to-transparent" />
 
-                    {/* Top Row Badges */}
+                    {/* Top Row Badges: Sale Badge (#F18C79 Guava Coral) & Wishlist (#E87978 Rose) */}
                     <div className="absolute top-4 inset-x-4 flex items-center justify-between">
                       <span
-                        className={`px-3 py-1 rounded-full backdrop-blur-md text-[11px] font-bold shadow-md uppercase tracking-wider ${
+                        className={`px-3 py-1 rounded-full text-[11px] font-bold shadow-md uppercase tracking-wider ${
                           isHighlighted
-                            ? 'bg-gradient-to-r from-amber-600 to-amber-500 text-white border border-amber-300/40'
-                            : 'bg-[#064E3B]/90 text-amber-200 border border-amber-400/30'
+                            ? 'bg-[#F18C79] text-white'
+                            : 'bg-[#355A48] text-white'
                         }`}
                       >
                         {turf.badge}
@@ -583,8 +573,8 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
                           setTimeout(() => setAnimatingHeart(null), 500);
                           onToggleFavorite(turf.id);
                         }}
-                        className={`w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-md transition-all duration-200 hover:scale-115 active:scale-90 border border-amber-900/10 ${
-                          isFav ? 'text-rose-500' : 'text-[#3d4a43] hover:text-rose-500'
+                        className={`w-9 h-9 rounded-full bg-[#FFFFFF] flex items-center justify-center shadow-md transition-all duration-200 hover:scale-115 active:scale-90 border border-[#E9E9DF] ${
+                          isFav ? 'text-[#E87978]' : 'text-[#78877C] hover:text-[#E87978]'
                         } ${animatingHeart === turf.id ? 'animate-heart-pop' : ''}`}
                       >
                         <span
@@ -600,25 +590,25 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
 
                     {/* Bottom Quick Tags */}
                     <div className="absolute bottom-3 inset-x-3 flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md text-[11px] font-bold text-[#141e18] border border-amber-900/10 shadow-sm whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFFFFF] text-[11px] font-bold text-[#283B32] border border-[#E9E9DF] shadow-sm whitespace-nowrap shrink-0">
                         <span
-                          className="material-symbols-outlined text-amber-500 text-[15px]"
+                          className="material-symbols-outlined text-[#E5B94F] text-[15px]"
                           style={{ fontVariationSettings: "'FILL' 1" }}
                         >
                           star
                         </span>
                         <span className="tabular-nums">{turf.rating}</span>
-                        <span className="text-[#6d7770] font-normal tabular-nums">
+                        <span className="text-[#78877C] font-normal tabular-nums">
                           ({turf.reviewCount}
                           <span className="hidden sm:inline"> reviews</span>)
                         </span>
                       </span>
                       {turf.urgencyTag && (
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider shadow-sm whitespace-nowrap shrink-0 ${
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider shadow-sm whitespace-nowrap shrink-0 ${
                             turf.urgencyTag === 'Value Deal'
-                              ? 'bg-amber-100 border border-amber-300 text-amber-900'
-                              : 'bg-amber-500 text-[#022c22]'
+                              ? 'bg-[#FFF2C9] border border-[#E9E9DF] text-[#283B32]'
+                              : 'bg-[#F18C79] text-white'
                           }`}
                         >
                           <span>{turf.urgencyTag}</span>
@@ -635,7 +625,7 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
                         onClick={() => onSelectTurf(turf.id)}
                         className="text-left"
                       >
-                        <h3 className="text-[19px] sm:text-[20px] font-bold text-[#141e18] group-hover:text-[#064E3B] transition-colors tracking-tight truncate">
+                        <h3 className="text-[19px] sm:text-[20px] font-bold text-[#283B32] group-hover:text-[#355A48] transition-colors tracking-tight truncate">
                           {turf.name}
                         </h3>
                       </button>
@@ -699,27 +689,27 @@ export const ExploreTurfsView: React.FC<ExploreTurfsViewProps> = ({
                           ? Math.min(...turf.pricingRules.map((r) => r.priceRupees))
                           : turf.pricePerHour;
                       return (
-                        <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-amber-900/10">
+                        <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-[#E9E9DF]">
                           <div className="flex flex-col min-w-0">
-                            <span className="text-[10.5px] text-[#6d7770] uppercase tracking-wider font-bold">
+                            <span className="text-[10.5px] text-[#78877C] uppercase tracking-wider font-bold">
                               {isShuttle && turf.pricingRules && turf.pricingRules.length > 0
                                 ? 'Members From'
                                 : 'Starting at'}
                             </span>
                             <div className="flex items-baseline gap-1">
-                              <span className="text-[22px] sm:text-[24px] text-[#064E3B] font-extrabold tabular-nums">
+                              <span className="text-[22px] sm:text-[24px] text-[#355A48] font-extrabold tabular-nums">
                                 ₹{minRulePrice.toLocaleString('en-IN')}
                               </span>
-                              <span className="text-[11px] text-[#6d7770]">/ hour</span>
+                              <span className="text-[11px] text-[#78877C]">/ hour</span>
                             </div>
                           </div>
                           <button
                             type="button"
                             onClick={() => onBookTurf(turf.id)}
-                            className="btn-shimmer inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl bg-[#064E3B] text-white text-[13.5px] sm:text-[14px] font-bold shadow-md shadow-emerald-950/20 hover:bg-[#065F46] hover:scale-[1.03] active:scale-95 transition-all duration-200 border border-emerald-800 whitespace-nowrap shrink-0"
+                            className="btn-shimmer inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl bg-[#355A48] hover:bg-[#294738] text-white text-[13.5px] sm:text-[14px] font-bold shadow-md hover:scale-[1.02] active:scale-95 transition-all duration-200 border border-[#355A48] whitespace-nowrap shrink-0"
                           >
                             <span>Book Slot</span>
-                            <span className="material-symbols-outlined text-[18px] text-amber-300">
+                            <span className="material-symbols-outlined text-[18px] text-[#FFF2C9]">
                               calendar_add_on
                             </span>
                           </button>

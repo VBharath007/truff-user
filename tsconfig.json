@@ -37,6 +37,8 @@
   ],
   "exclude": [
     "node_modules",
-    "dist"
+    "dist",
+    "src/App.tsx",
+    "src/main.tsx"
   ]
 }

@@ -1,5 +1,0 @@
-{
-  "/api/auth/route": "app/api/auth/route.js",
-  "/api/turf-sync/route": "app/api/turf-sync/route.js",
-  "/page": "app/page.js"
-}

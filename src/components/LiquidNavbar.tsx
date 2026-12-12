@@ -110,7 +110,7 @@ const PAD = 14; // canvas bleed around the pill, for shadows and ripples
 
 /* ---------- styles ---------- */
 const NIMBUS_CSS = `
-.nimbus-nav{--n-tint:rgba(255,255,255,.32);--n-fg:#064E3B;--n-fg-soft:rgba(20,30,24,.68);--n-rim:rgba(255,255,255,.88);
+.nimbus-nav{--n-tint:rgba(234,241,233,.92);--n-fg:#355A48;--n-fg-soft:rgba(40,59,50,.72);--n-rim:rgba(233,233,223,.95);
   position:relative;display:inline-flex;align-items:center;justify-content:space-evenly;gap:2px;padding:5px;border-radius:999px;isolation:isolate;width:100%;max-width:420px;box-sizing:border-box;
   font-family:ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent}
 .nimbus-nav[data-tone="dark"]{--n-tint:rgba(10,18,40,.34);--n-fg:#F1F7FF;--n-fg-soft:rgba(241,247,255,.68);--n-rim:rgba(255,255,255,.34)}

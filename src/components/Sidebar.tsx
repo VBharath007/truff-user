@@ -59,13 +59,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       isActive: pathname.startsWith('/favorites-clubs'),
       label: 'Favorites & Clubs',
       icon: 'favorite',
-      iconBg: 'bg-rose-50 border border-rose-200/50',
-      iconColor: 'text-rose-600',
+      iconBg: 'bg-[#E87978]/15 border border-[#E87978]/30',
+      iconColor: 'text-[#E87978]',
     },
   ];
 
   return (
-    <aside className="hidden lg:flex fixed left-0 top-0 h-full w-72 z-50 flex-col justify-between p-4 bg-white/85 backdrop-blur-2xl shadow-[0_8px_32px_-4px_rgba(6,78,59,0.06)] border-r border-amber-900/10">
+    <aside className="hidden lg:flex fixed left-0 top-0 h-full w-72 z-50 flex-col justify-between p-4 bg-[#FFFFFF] shadow-[0_8px_32px_-4px_rgba(40,59,50,0.05)] border-r border-[#E9E9DF]">
       <div className="flex flex-col gap-4">
         {/* Brand Header */}
         <Link
@@ -148,8 +148,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               aria-current={item.isActive ? 'page' : undefined}
               className={`flex items-center justify-between gap-2 px-2.5 py-2.5 rounded-xl text-[14px] leading-5 transition-all duration-200 group text-left whitespace-nowrap ${
                 item.isActive
-                  ? 'bg-[#064E3B] text-white shadow-[0_4px_16px_rgba(6,78,59,0.25)] font-bold'
-                  : 'text-[#3d4a43] font-semibold hover:bg-emerald-50/70 hover:text-[#064E3B] hover:translate-x-1'
+                  ? 'bg-[#355A48] text-white shadow-[0_4px_14px_rgba(53,90,72,0.22)] font-bold'
+                  : 'text-[#283B32] font-semibold hover:bg-[#EAF1E9] hover:text-[#355A48] hover:translate-x-1'
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
@@ -233,9 +233,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={onOpenAuth}
-            className="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#064E3B] text-white font-bold text-[13px] shadow-md hover:bg-[#065F46] transition-all"
+            className="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#355A48] text-white font-bold text-[13px] shadow-md hover:bg-[#294738] transition-all"
           >
-            <span className="material-symbols-outlined text-[18px] text-amber-300">login</span>
+            <span className="material-symbols-outlined text-[18px] text-[#FFF2C9]">login</span>
             <span>Sign In / Sign Up</span>
           </button>
         )}
