@@ -109,112 +109,143 @@ type AddonItem = {
   defaultChecked: boolean;
 };
 
-const FOOTBALL_ADDONS: AddonItem[] = [
-  {
-    id: 'bibs',
-    name: 'Pro Team Bibs (Set of 10)',
-    desc: '5x Volt Neon & 5x Crimson Red, sanitized',
-    price: 150,
-    defaultChecked: true,
-  },
-  {
-    id: 'balls',
-    name: 'Size 5 Match Balls (x2)',
-    desc: 'Nivia Pro FIFA-certified footballs + pressure gauge',
-    price: 100,
-    defaultChecked: true,
-  },
-  {
-    id: 'camera',
-    name: 'AI 4K Match Recording',
-    desc: 'Dual crossbar cameras + instant shareable video link',
-    price: 300,
-    defaultChecked: false,
-  },
-  {
-    id: 'hydration',
-    name: 'Hydration Chiller Caddy',
-    desc: '6x chilled electrolyte bottles & microfibre towels',
-    price: 200,
-    defaultChecked: false,
-  },
-];
-
-const SHUTTLE_ADDONS: AddonItem[] = [
-  {
-    id: 'shuttles',
-    name: 'Yonex Feather Shuttles (Tube of 6)',
-    desc: 'Tournament-grade AS-30 goose feather shuttles',
-    price: 180,
-    defaultChecked: true,
-  },
-  {
-    id: 'rackets',
-    name: 'Pro Carbon Rackets (x2)',
-    desc: 'Yonex Astrox / Nanoflare strung at 24 lbs + fresh grip',
-    price: 150,
-    defaultChecked: false,
-  },
-  {
-    id: 'shoes',
-    name: 'Non-Marking Court Shoes (x2)',
-    desc: 'Sanitized gum-sole indoor badminton grip shoes',
-    price: 120,
-    defaultChecked: false,
-  },
-  {
-    id: 'hydration',
-    name: 'Hydration Chiller Caddy',
-    desc: '6x chilled electrolyte bottles & microfibre towels',
-    price: 150,
-    defaultChecked: false,
-  },
-];
-
-const CRICKET_ADDONS: AddonItem[] = [
-  {
-    id: 'stumps',
-    name: 'LED Spring Stumps & Bails Set',
-    desc: 'Pro box-cricket weighted stump base + bails',
-    price: 150,
-    defaultChecked: true,
-  },
-  {
-    id: 'cricket-balls',
-    name: 'Heavy Tennis Match Balls (x4)',
-    desc: 'Nivia / Cosco tournament box-cricket balls',
-    price: 100,
-    defaultChecked: true,
-  },
-  {
-    id: 'bats',
-    name: 'Willow Box-Cricket Bats (x2)',
-    desc: 'Grip-taped hard-hitting turf bats',
-    price: 200,
-    defaultChecked: false,
-  },
-  {
-    id: 'hydration',
-    name: 'Hydration Chiller Caddy',
-    desc: '6x chilled electrolyte bottles & microfibre towels',
-    price: 200,
-    defaultChecked: false,
-  },
-];
-
 function checkIsShuttleCourt(turf: Turf): boolean {
   const nameLower = (turf.name || '').toLowerCase();
   return (
     turf.sports.includes('badminton') ||
     nameLower.includes('shuttle') ||
-    nameLower.includes('badminton')
+    nameLower.includes('badminton') ||
+    nameLower.includes('settel')
   );
 }
 
+function getTurfFacilityList(turf: Turf): string[] {
+  if (Array.isArray(turf.facilities)) {
+    return turf.facilities.map((f) => String(f || '').trim()).filter(Boolean);
+  }
+  return (turf.amenities || []).map((a) => a.label).filter(Boolean);
+}
+
 function getAddonsForTurf(turf: Turf): AddonItem[] {
-  if (checkIsShuttleCourt(turf)) return SHUTTLE_ADDONS;
-  if (turf.sports.includes('cricket') && !turf.sports.includes('football')) return CRICKET_ADDONS;
-  return FOOTBALL_ADDONS;
+  const facs = getTurfFacilityList(turf).map((f) => f.toLowerCase());
+  if (facs.length === 0) return [];
+
+  const hasAny = (keys: string[]) => facs.some((f) => keys.some((k) => f.includes(k)));
+  const isCricketOnly = turf.sports.includes('cricket') && !turf.sports.includes('football');
+  const result: AddonItem[] = [];
+
+  if (hasAny(['racket', 'shuttle'])) {
+    result.push(
+      {
+        id: 'shuttles',
+        name: 'Yonex Feather Shuttles (Tube of 6)',
+        desc: 'Tournament-grade AS-30 goose feather shuttles',
+        price: 180,
+        defaultChecked: false,
+      },
+      {
+        id: 'rackets',
+        name: 'Pro Carbon Rackets (x2)',
+        desc: 'Yonex Astrox / Nanoflare strung at 24 lbs + fresh grip',
+        price: 150,
+        defaultChecked: false,
+      }
+    );
+  }
+
+  if (hasAny(['shoe'])) {
+    result.push({
+      id: 'shoes',
+      name: 'Non-Marking Court Shoes (x2)',
+      desc: 'Sanitized gum-sole indoor badminton grip shoes',
+      price: 120,
+      defaultChecked: false,
+    });
+  }
+
+  if (hasAny(['stump'])) {
+    result.push({
+      id: 'stumps',
+      name: 'LED Spring Stumps & Bails Set',
+      desc: 'Pro box-cricket weighted stump base + bails',
+      price: 150,
+      defaultChecked: false,
+    });
+  }
+
+  if (hasAny(['bat'])) {
+    result.push({
+      id: 'bats',
+      name: 'Willow Box-Cricket Bats (x2)',
+      desc: 'Grip-taped hard-hitting turf bats',
+      price: 200,
+      defaultChecked: false,
+    });
+  }
+
+  if (hasAny(['ball']) && !hasAny(['free ball'])) {
+    result.push({
+      id: isCricketOnly ? 'cricket-balls' : 'balls',
+      name: isCricketOnly ? 'Heavy Tennis Match Balls (x4)' : 'Size 5 Match Balls (x2)',
+      desc: isCricketOnly
+        ? 'Nivia / Cosco tournament box-cricket balls'
+        : 'Nivia Pro FIFA-certified footballs + pressure gauge',
+      price: 100,
+      defaultChecked: false,
+    });
+  }
+
+  if (hasAny(['bib'])) {
+    result.push({
+      id: 'bibs',
+      name: 'Pro Team Bibs (Set of 10)',
+      desc: '5x Volt Neon & 5x Crimson Red, sanitized',
+      price: 150,
+      defaultChecked: false,
+    });
+  }
+
+  if (hasAny(['water', 'chiller', 'cafe', 'drink', 'hydration'])) {
+    result.push({
+      id: 'hydration',
+      name: 'Hydration Chiller Caddy',
+      desc: '6x chilled electrolyte bottles & microfibre towels',
+      price: 150,
+      defaultChecked: false,
+    });
+  }
+
+  if (hasAny(['locker', 'changing'])) {
+    result.push({
+      id: 'locker',
+      name: 'Locker & Changing Kit',
+      desc: 'Private locker access & fresh match towel',
+      price: 80,
+      defaultChecked: false,
+    });
+  }
+
+  if (hasAny(['physio'])) {
+    result.push({
+      id: 'physio',
+      name: 'Physio & First-Aid Kit',
+      desc: 'Ice spray, crepe wrap & sports recovery pack',
+      price: 100,
+      defaultChecked: false,
+    });
+  }
+
+  if (hasAny(['camera'])) {
+    result.push({
+      id: 'camera',
+      name: 'AI 4K Match Recording',
+      desc: 'Dual crossbar cameras + instant shareable video link',
+      price: 300,
+      defaultChecked: false,
+    });
+  }
+
+  return result;
 }
 
 export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
@@ -236,16 +267,18 @@ export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
   const [selectedDateIdx, setSelectedDateIdx] = useState(0); // Today
   const [duration, setDuration] = useState<60 | 90 | 120>(60);
   const isShuttleCourt = useMemo(() => checkIsShuttleCourt(turf), [turf]);
+  // Cricket, Football and standard turfs use strictly per-hour pricing; only Shuttle/Badminton uses per-person pricing.
+  const showMemberPricing = isShuttleCourt;
   const availableAddons = useMemo(() => getAddonsForTurf(turf), [turf]);
 
   const defaultMembers = useMemo(() => {
-    if (!isShuttleCourt) return 10;
+    if (!showMemberPricing) return 10;
     const rules = turf.pricingRules || [];
     if (rules.length > 0) {
       return [...rules].sort((a, b) => a.membersCount - b.membersCount)[0].membersCount;
     }
-    return 2;
-  }, [isShuttleCourt, turf.pricingRules]);
+    return isShuttleCourt ? 2 : 4;
+  }, [showMemberPricing, isShuttleCourt, turf.pricingRules]);
   const [membersCount, setMembersCount] = useState<number>(defaultMembers);
 
   useEffect(() => {
@@ -268,21 +301,11 @@ export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
     if (initialSlotTime?.includes('09:00 PM')) return 'h-21';
     return 'h-19';
   });
-  const [selectedAddons, setSelectedAddons] = useState<string[]>(() =>
-    getAddonsForTurf(turf).filter((a) => a.defaultChecked).map((a) => a.id)
-  );
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
 
   useEffect(() => {
-    setSelectedAddons(
-      getAddonsForTurf(turf).filter((a) => a.defaultChecked).map((a) => a.id)
-    );
-  }, [turf]);
-  const [couponInput, setCouponInput] = useState('TURF10');
-  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number } | null>({
-    code: 'TURF10',
-    discount: 120,
-  });
-  const [couponError, setCouponError] = useState('');
+    setSelectedAddons([]);
+  }, [turf.id]);
   const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'counter'>('upi');
 
   useEffect(() => {
@@ -340,23 +363,27 @@ export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
     slotList.find((s) => s.status === 'available') ||
     slotList[0];
 
-  const durationHours = Math.max(1, duration / 60);
+  const durationHours = Math.max(1, Math.round(duration / 60));
+  const exactHourRatio = duration / 60;
   const memberPricing = useMemo(() => {
-    if (!isShuttleCourt) {
+    const rules = turf.pricingRules || [];
+    if (!showMemberPricing) {
       return {
         price: Math.round((activeSlot.hourlyPrice * duration) / 60),
         explanation: `Standard court rate (${duration} min)`,
       };
     }
 
-    const rules = turf.pricingRules || [];
     const exact = rules.find(
-      (r) => r.durationHours === durationHours && r.membersCount === membersCount
+      (r) =>
+        r.durationHours === durationHours &&
+        duration === durationHours * 60 &&
+        r.membersCount === membersCount
     );
     if (exact) {
       return {
         price: exact.priceRupees,
-        explanation: `Owner shuttle rule: ${durationHours} hr · ${membersCount} players`,
+        explanation: `Owner rule: ${durationHours} hr · ${membersCount} players`,
       };
     }
 
@@ -366,75 +393,102 @@ export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
     ): { price: number; explanation: string } | null => {
       if (subset.length === 0) return null;
       const sortedAsc = [...subset].sort((a, b) => a.membersCount - b.membersCount);
-      const ceiling = sortedAsc.find((r) => r.membersCount >= membersCount);
-      if (ceiling) {
+      const durLabel = Number.isInteger(multiplier)
+        ? `${multiplier} hr${multiplier > 1 ? 's' : ''}`
+        : `${duration} min`;
+
+      const exactMembers = sortedAsc.find((r) => r.membersCount === membersCount);
+      if (exactMembers) {
         return {
-          price: Math.round(ceiling.priceRupees * multiplier),
-          explanation:
-            ceiling.membersCount === membersCount
-              ? `${multiplier} hr${multiplier > 1 ? 's' : ''} × ${ceiling.membersCount}-player shuttle rate (₹${ceiling.priceRupees}/hr)`
-              : `Shuttle tier (up to ${ceiling.membersCount} players · ₹${ceiling.priceRupees}/hr)`,
+          price: Math.round(exactMembers.priceRupees * multiplier),
+          explanation: `Owner rule (${membersCount} players · ₹${exactMembers.priceRupees}/hr · ${durLabel})`,
         };
       }
+
+      const firstRule = sortedAsc[0];
+      if (membersCount < firstRule.membersCount) {
+        const perPlayer = firstRule.priceRupees / Math.max(1, firstRule.membersCount);
+        return {
+          price: Math.max(1, Math.round(perPlayer * membersCount * multiplier)),
+          explanation: `${membersCount} players · ₹${Math.round(perPlayer)}/player (from ${firstRule.membersCount}p ₹${firstRule.priceRupees} owner rate)`,
+        };
+      }
+
+      for (let i = 0; i < sortedAsc.length - 1; i++) {
+        const low = sortedAsc[i];
+        const high = sortedAsc[i + 1];
+        if (membersCount > low.membersCount && membersCount < high.membersCount) {
+          const t = (membersCount - low.membersCount) / Math.max(1, high.membersCount - low.membersCount);
+          const basePrice = low.priceRupees + t * (high.priceRupees - low.priceRupees);
+          return {
+            price: Math.round(basePrice * multiplier),
+            explanation: `${membersCount} players · ${durLabel} (between ${low.membersCount}p–${high.membersCount}p owner tiers)`,
+          };
+        }
+      }
+
       const maxRule = sortedAsc[sortedAsc.length - 1];
       const extra = Math.max(0, membersCount - maxRule.membersCount);
       const perHr =
-        maxRule.priceRupees + extra * (maxRule.priceRupees / maxRule.membersCount) * 0.5;
+        maxRule.priceRupees + extra * (maxRule.priceRupees / Math.max(1, maxRule.membersCount)) * 0.5;
       return {
         price: Math.round(perHr * multiplier),
-        explanation: `Scaled ${multiplier} hr${multiplier > 1 ? 's' : ''} from ${maxRule.membersCount}-player shuttle rule`,
+        explanation: `Scaled ${durLabel} from ${maxRule.membersCount}-player owner rule (₹${maxRule.priceRupees})`,
       };
     };
 
-    const durRules = rules.filter((r) => r.durationHours === durationHours);
-    const durTier = resolveTier(durRules, 1);
-    if (durTier) return durTier;
-
-    if (durationHours !== 1) {
-      const oneHrRules = rules.filter((r) => r.durationHours === 1);
-      const oneHrTier = resolveTier(oneHrRules, durationHours);
-      if (oneHrTier) return oneHrTier;
+    if (duration === durationHours * 60) {
+      const durRules = rules.filter((r) => r.durationHours === durationHours);
+      const durTier = resolveTier(durRules, 1);
+      if (durTier) return durTier;
     }
 
+    const oneHrRules = rules.filter((r) => r.durationHours === 1);
+    const oneHrTier = resolveTier(oneHrRules, exactHourRatio);
+    if (oneHrTier) return oneHrTier;
+
+    if (rules.length > 0) {
+      const sortedDur = [...rules].sort((a, b) => a.durationHours - b.durationHours);
+      const refDur = Math.max(1, sortedDur[0].durationHours);
+      const fallbackTier = resolveTier(
+        rules.filter((r) => r.durationHours === refDur),
+        exactHourRatio / refDur
+      );
+      if (fallbackTier) return fallbackTier;
+    }
+
+    const standardShuttlePlayers = 4;
+    const baseForDuration = (activeSlot.hourlyPrice * duration) / 60;
+    if (membersCount === standardShuttlePlayers) {
+      return {
+        price: Math.round(baseForDuration),
+        explanation: `Standard shuttle rate (${membersCount} players)`,
+      };
+    }
+    const perPlayer = baseForDuration / standardShuttlePlayers;
+    const adjusted =
+      membersCount < standardShuttlePlayers
+        ? Math.max(1, Math.round(perPlayer * membersCount))
+        : Math.round(
+            baseForDuration + (membersCount - standardShuttlePlayers) * perPlayer * 0.5
+          );
     return {
-      price: Math.round((activeSlot.hourlyPrice * duration) / 60),
-      explanation: `Standard shuttle rate (${membersCount} players)`,
+      price: adjusted,
+      explanation: `${membersCount} players · ₹${Math.round(activeSlot.hourlyPrice / standardShuttlePlayers)}/player/hr`,
     };
-  }, [isShuttleCourt, turf.pricingRules, durationHours, duration, membersCount, activeSlot.hourlyPrice]);
+  }, [isShuttleCourt, turf.pricingRules, durationHours, exactHourRatio, duration, membersCount, activeSlot.hourlyPrice]);
 
   const baseHourlyPrice = activeSlot.hourlyPrice;
   const pitchFee = memberPricing.price;
   const addonsFee = availableAddons
     .filter((a) => selectedAddons.includes(a.id))
     .reduce((sum, a) => sum + a.price, 0);
-  const discountAmount = appliedCoupon ? appliedCoupon.discount : 0;
-  const totalPayable = Math.max(0, pitchFee + addonsFee - discountAmount);
+  const totalPayable = Math.max(0, pitchFee + addonsFee);
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
-  };
-
-  const handleApplyCoupon = () => {
-    const code = couponInput.trim().toUpperCase();
-    if (code === 'TURF10') {
-      setAppliedCoupon({ code: 'TURF10', discount: 120 });
-      setCouponError('');
-      onShowToast('Coupon TURF10 applied (-₹120)', 'local_activity');
-    } else if (code === 'PRO20') {
-      setAppliedCoupon({ code: 'PRO20', discount: 240 });
-      setCouponError('');
-      onShowToast('Coupon PRO20 applied (-₹240)', 'local_activity');
-    } else if (code === 'GREEN15') {
-      const disc = Math.round(pitchFee * 0.15);
-      setAppliedCoupon({ code: 'GREEN15', discount: disc });
-      setCouponError('');
-      onShowToast(`Coupon GREEN15 applied (-₹${disc})`, 'local_activity');
-    } else {
-      setAppliedCoupon(null);
-      setCouponError('Invalid code. Try TURF10, GREEN15, or PRO20');
-    }
   };
 
   const handleConfirmPay = () => {
@@ -652,13 +706,17 @@ export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
               })}
             </div>
 
-            {/* Players / Members Count — Shuttle / Badminton Courts ONLY */}
-            {isShuttleCourt && (
+            {/* Players / Members Count — Owner Pricing Rules or Shuttle Courts */}
+            {showMemberPricing && (
               <div className="mt-3 pt-3 border-t border-amber-900/10 flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex flex-col">
                   <span className="text-[12px] font-bold text-[#064E3B] flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-[17px]">groups</span>
-                    <span>Shuttle Players / Members Count</span>
+                    <span>
+                      {isShuttleCourt
+                        ? 'Shuttle Players / Members Count'
+                        : 'Players / Members Count'}
+                    </span>
                   </span>
                   <span className="text-[11px] text-[#3d4a43] font-medium">
                     {memberPricing.explanation}
@@ -914,54 +972,83 @@ export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
             </div>
           </section>
 
-          {/* Add-on Amenities & Match Gear */}
-          <section className="rounded-xl bg-white/85 backdrop-blur-2xl p-4 shadow-sm border border-amber-900/10">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#D97706] text-[20px]">
-                  sports
-                </span>
-                <h3 className="text-[20px] text-[#064E3B] font-bold">
-                  Add-on Amenities &amp; Match Gear
-                </h3>
+          {/* Owner Verified Facilities (only shown when Owner configured facilities) */}
+          {getTurfFacilityList(turf).length > 0 && (
+            <section className="rounded-xl bg-white/85 backdrop-blur-2xl p-4 shadow-sm border border-amber-900/10">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[#064E3B] text-[20px]">
+                    verified
+                  </span>
+                  <h3 className="text-[18px] text-[#064E3B] font-bold">
+                    Available Facilities (Owner Verified)
+                  </h3>
+                </div>
               </div>
-              <span className="text-[11px] text-[#3d4a43] font-semibold">
-                Clubhouse locker pickup
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              {availableAddons.map((addon) => {
-                const checked = selectedAddons.includes(addon.id);
-                return (
-                  <label
-                    key={addon.id}
-                    className={`flex items-start gap-2.5 p-3 rounded-xl cursor-pointer transition-all duration-200 border ${
-                      checked
-                        ? 'bg-[#ECFDF5]/70 border-[#064E3B]/30'
-                        : 'bg-[#F4EFEA]/60 hover:bg-[#F4EFEA] border-transparent'
-                    }`}
+              <div className="flex flex-wrap gap-2">
+                {getTurfFacilityList(turf).map((facility) => (
+                  <span
+                    key={facility}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ECFDF5] text-[#064E3B] text-[12px] font-bold border border-[#064E3B]/15"
                   >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleAddon(addon.id)}
-                      className="mt-0.5 rounded text-[#064E3B] focus:ring-[#065F46] h-4 w-4"
-                    />
-                    <div className="flex flex-col flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[12px] font-bold text-[#141e18]">{addon.name}</span>
-                        <span className="text-[14px] text-[#064E3B] font-extrabold tabular-nums">
-                          +₹{addon.price}
-                        </span>
+                    <span className="material-symbols-outlined text-[15px]">check_circle</span>
+                    <span>{facility}</span>
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Add-on Amenities & Match Gear (strictly derived from Owner Facilities, unchecked by default) */}
+          {availableAddons.length > 0 && (
+            <section className="rounded-xl bg-white/85 backdrop-blur-2xl p-4 shadow-sm border border-amber-900/10">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[#D97706] text-[20px]">
+                    sports
+                  </span>
+                  <h3 className="text-[20px] text-[#064E3B] font-bold">
+                    Add-on Amenities &amp; Match Gear
+                  </h3>
+                </div>
+                <span className="text-[11px] text-[#3d4a43] font-semibold">
+                  Optional locker pickup
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                {availableAddons.map((addon) => {
+                  const checked = selectedAddons.includes(addon.id);
+                  return (
+                    <label
+                      key={addon.id}
+                      className={`flex items-start gap-2.5 p-3 rounded-xl cursor-pointer transition-all duration-200 border ${
+                        checked
+                          ? 'bg-[#ECFDF5]/70 border-[#064E3B]/30'
+                          : 'bg-[#F4EFEA]/60 hover:bg-[#F4EFEA] border-transparent'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleAddon(addon.id)}
+                        className="mt-0.5 rounded text-[#064E3B] focus:ring-[#065F46] h-4 w-4"
+                      />
+                      <div className="flex flex-col flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[12px] font-bold text-[#141e18]">{addon.name}</span>
+                          <span className="text-[14px] text-[#064E3B] font-extrabold tabular-nums">
+                            +₹{addon.price}
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-[#3d4a43]">{addon.desc}</span>
                       </div>
-                      <span className="text-[11px] text-[#3d4a43]">{addon.desc}</span>
-                    </div>
-                  </label>
-                );
-              })}
-            </div>
-          </section>
+                    </label>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
 
         {/* RIGHT 5-COL: Sticky Checkout */}
@@ -1035,42 +1122,6 @@ export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
                   className="w-full px-2.5 py-1.5 rounded-lg bg-[#F4EFEA]/70 border border-amber-900/15 text-[12px] font-semibold text-[#141e18] focus:outline-none focus:border-[#064E3B]"
                 />
               </div>
-            </div>
-
-            {/* Coupon Drawer */}
-            <div className="my-3 p-2.5 rounded-xl bg-[#f7f5f2]">
-              <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#D97706] text-[18px]">
-                  local_activity
-                </span>
-                <input
-                  type="text"
-                  value={couponInput}
-                  onChange={(e) => setCouponInput(e.target.value)}
-                  placeholder="ENTER CODE (TURF10)"
-                  className="flex-1 uppercase text-[13px] bg-white rounded-lg px-2.5 py-1.5 border border-[#D4AF37]/30 focus:outline-none focus:ring-1 focus:ring-[#064E3B] tracking-wider text-[#064E3B] font-bold"
-                />
-                <button
-                  type="button"
-                  onClick={handleApplyCoupon}
-                  className="px-3 py-1.5 rounded-lg bg-[#064E3B] text-white text-[11px] font-bold shadow-xs hover:bg-[#065F46] transition-colors"
-                >
-                  Apply
-                </button>
-              </div>
-              {appliedCoupon && (
-                <div className="flex items-center justify-between mt-1.5 text-[11px] text-[#064E3B] font-semibold">
-                  <span>
-                    Coupon <strong>{appliedCoupon.code}</strong> applied
-                  </span>
-                  <span className="text-[#B45309] font-bold tabular-nums">
-                    -₹{appliedCoupon.discount.toLocaleString('en-IN')}.00
-                  </span>
-                </div>
-              )}
-              {couponError && (
-                <p className="mt-1.5 text-[11px] text-[#ba1a1a] font-semibold">{couponError}</p>
-              )}
             </div>
 
             {/* Payment Method */}
@@ -1154,22 +1205,18 @@ export const SlotBookingView: React.FC<SlotBookingViewProps> = ({
                   ₹{pitchFee.toLocaleString('en-IN')}.00
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[#3d4a43]">
-                <span>Selected Gear &amp; Amenities</span>
-                <span className="font-bold text-[#141e18]">
-                  +₹{addonsFee.toLocaleString('en-IN')}.00
-                </span>
-              </div>
+              {availableAddons.length > 0 && (
+                <div className="flex items-center justify-between text-[#3d4a43]">
+                  <span>Selected Gear &amp; Amenities</span>
+                  <span className="font-bold text-[#141e18]">
+                    +₹{addonsFee.toLocaleString('en-IN')}.00
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between text-[#3d4a43]">
                 <span>Floodlight &amp; Pavilion Surcharge</span>
                 <span className="text-[#065F46] font-bold">FREE (Waived)</span>
               </div>
-              {appliedCoupon && (
-                <div className="flex items-center justify-between text-[#064E3B] font-semibold">
-                  <span>Promo Code Discount ({appliedCoupon.code})</span>
-                  <span className="font-bold">-₹{appliedCoupon.discount.toLocaleString('en-IN')}.00</span>
-                </div>
-              )}
               <div className="flex items-center justify-between text-[#3d4a43]">
                 <span>Arena Platform Fee</span>
                 <span className="text-[#065F46] font-bold">₹0.00</span>
