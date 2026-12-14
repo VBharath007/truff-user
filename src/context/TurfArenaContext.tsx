@@ -136,11 +136,11 @@ function mapSyncTurfToWebTurf(st: any, idx: number): Turf {
     : [`${st.sport || 'Football'} Arena`, 'Floodlit Play'];
 
   const baseRate = Number(st.defaultHourlyRate) || 1200;
-  const peakRate = Number(st.peakPricePerHour) || Math.round(baseRate * 1.15);
+  const peakRate = Number(st.peakPricePerHour) || baseRate;
   const mainImg =
     (Array.isArray(st.images) && st.images[0]) ||
     'https://images.unsplash.com/photo-1529900241929-5ed53a0f33dd?auto=format&fit=crop&w=1200&q=80';
-  const city = st.location?.city === 'Bengaluru' ? 'Bengaluru' : 'Madurai';
+  const city = String(st.location?.city || 'Madurai').trim() || 'Madurai';
   const area = st.location?.area || 'KK Nagar';
   const managerName = st.manager?.name || 'Vikram (Director)';
   const initials = managerName
@@ -174,13 +174,15 @@ function mapSyncTurfToWebTurf(st: any, idx: number): Turf {
     googleMapsUrl: st.location?.googleMapsUrl,
     sports,
     tags: resolvedTags,
-    amenities:
-      Array.isArray(st.facilities) && st.facilities.length > 0
-        ? st.facilities.map(mapFacilityToAmenity)
-        : [
-            { icon: 'light', label: 'Pro LED', sublabel: '600 Lux Mast', highlight: true },
-            { icon: 'local_parking', label: 'Valet Parking', sublabel: '40 Cars' },
-          ],
+    facilities: Array.isArray(st.facilities)
+      ? st.facilities.map((f: unknown) => String(f || '').trim()).filter(Boolean)
+      : [],
+    amenities: Array.isArray(st.facilities)
+      ? st.facilities
+          .map((f: unknown) => String(f || '').trim())
+          .filter(Boolean)
+          .map(mapFacilityToAmenity)
+      : [],
     openLabel: formatOpenLabel(st.operatingHours?.openHour ?? 6, st.operatingHours?.closeHour ?? 23),
     openHour: st.operatingHours?.openHour ?? 6,
     closeHour: st.operatingHours?.closeHour ?? 23,
