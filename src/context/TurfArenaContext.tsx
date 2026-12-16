@@ -307,7 +307,7 @@ interface TurfArenaContextValue {
 
 const TurfArenaContext = createContext<TurfArenaContextValue | null>(null);
 
-const DEFAULT_FAVORITES = ['greenfield-arena', 'arena-7-hub', 'royal-striker-pitch'];
+const DEFAULT_FAVORITES: string[] = [];
 
 function safeRead<T>(key: string, fallback: T): T {
   try {
@@ -350,9 +350,9 @@ export function TurfArenaProvider({ children }: { children: React.ReactNode }) {
   }, [syncTurfsRaw]);
 
   const [favoriteIds, setFavoriteIds] = useState<string[]>(DEFAULT_FAVORITES);
-  const [bookings, setBookings] = useState<Booking[]>(INITIAL_BOOKINGS);
-  const [clubs, setClubs] = useState<Club[]>(INITIAL_CLUBS);
-  const [clubFixtures, setClubFixtures] = useState<ClubFixture[]>(INITIAL_CLUB_FIXTURES);
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [clubs, setClubs] = useState<Club[]>([]);
+  const [clubFixtures, setClubFixtures] = useState<ClubFixture[]>([]);
   const [ownerSlots, setOwnerSlots] = useState<OwnerSlot[]>(INITIAL_OWNER_SLOTS);
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -372,9 +372,9 @@ export function TurfArenaProvider({ children }: { children: React.ReactNode }) {
   // Hydrate client state + Firebase & local auth session after mount
   useEffect(() => {
     setFavoriteIds(safeRead<string[]>('turf_arena_v1_favorites', DEFAULT_FAVORITES));
-    setBookings(safeRead<Booking[]>('turf_arena_v1_bookings', INITIAL_BOOKINGS));
-    setClubs(safeRead<Club[]>('turf_arena_v1_clubs', INITIAL_CLUBS));
-    setClubFixtures(safeRead<ClubFixture[]>('turf_arena_v1_fixtures', INITIAL_CLUB_FIXTURES));
+    setBookings(safeRead<Booking[]>('turf_arena_v1_bookings', []));
+    setClubs(safeRead<Club[]>('turf_arena_v1_clubs', []));
+    setClubFixtures(safeRead<ClubFixture[]>('turf_arena_v1_fixtures', []));
     setOwnerSlots(safeRead<OwnerSlot[]>('turf_arena_v1_owner_slots', INITIAL_OWNER_SLOTS));
     hydratedRef.current = true;
 
